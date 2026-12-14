@@ -179,8 +179,8 @@
   .inv-preview{position:static}
   .inv-items-head{display:none}
   .inv-item{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;
-    grid-template-areas:"desc spec del" "qty price amt";
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+    grid-template-areas:"desc desc del" "spec spec del" "qty price amt";
     gap:6px;padding:10px;border:1px solid var(--line-soft);border-radius:9px;margin-bottom:8px;
     background:#0A0F1C;
   }
@@ -188,7 +188,7 @@
   .inv-item .f-spec{grid-area:spec}
   .inv-item .f-qty{grid-area:qty}
   .inv-item .f-price{grid-area:price}
-  .inv-item .amt{grid-area:amt;align-self:center}
+  .inv-item .amt{grid-area:amt;align-self:center;text-align:right;font-size:13.5px}
   .inv-item .inv-del{grid-area:del;justify-self:end;align-self:start}
 }
 @media (max-width:680px){
