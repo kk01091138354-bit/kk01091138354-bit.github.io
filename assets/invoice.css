@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Invoice & Quote Studio — 화면·인쇄 스타일
+   사이트 공용 토큰(site.css)을 그대로 쓰고, 이 파일은 도구 화면과
+   A4 종이(미리보기·인쇄)만 담당합니다.
+   ========================================================================== */
+
+/* ---------- 히어로 ---------- */
+.inv-hero{padding-top:clamp(34px,5vw,54px)}
+.inv-hero h1{font-size:clamp(1.85rem,4vw,2.7rem)}
+.inv-hero .lead{max-width:46em;margin-top:14px}
+.inv-privacy{
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:3px solid var(--green);background:rgba(79,169,122,.09);
+  padding:11px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:13px;color:var(--paper-dim);line-height:1.6;margin-top:18px;max-width:46em;
+}
+.inv-privacy b{color:var(--paper)}
+
+/* ---------- 도구 막대 ---------- */
+.inv-toolbar{
+  display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;
+  margin:20px 0 0;padding:12px 14px;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);
+}
+.inv-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#0A0F1C}
+.inv-seg button{
+  font:inherit;font-size:13.5px;font-weight:700;color:var(--paper-dim);
+  background:transparent;border:0;padding:8px 15px;cursor:pointer;white-space:nowrap;
+}
+.inv-seg button+button{border-left:1px solid var(--line)}
+.inv-seg button:hover{background:var(--ink-3);color:var(--paper)}
+.inv-seg button[aria-pressed="true"]{background:var(--orange);color:#1A1206}
+.inv-toolbar .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.inv-toolbar .spacer{margin-left:auto}
+.inv-status{font-size:12.5px;color:var(--muted);min-height:1.2em}
+.inv-status[data-state="ok"]{color:var(--green)}
+.inv-status[data-state="err"]{color:var(--red)}
+
+/* ---------- 배치 ---------- */
+.inv-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.92fr);
+  gap:clamp(20px,3vw,32px);align-items:start;
+}
+
+/* ---------- 편집기 ---------- */
+.inv-editor fieldset{padding:18px 20px 20px}
+.inv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.inv-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.inv-editor .field{margin-bottom:12px}
+.inv-editor input[type="date"]{font-variant-numeric:tabular-nums}
+.inv-editor input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.7)}
+.inv-editor textarea{min-height:70px}
+
+/* 품목 편집 */
+.inv-items-head,.inv-item{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 62px 100px 92px 34px;
+  gap:6px;align-items:center;
+}
+.inv-items-head{
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding:0 2px 6px;
+}
+.inv-item{margin-bottom:6px}
+.inv-item input{padding:8px 9px;font-size:13.5px;border-radius:7px}
+.inv-item .amt{
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;text-align:right;
+  color:var(--paper-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.inv-del{
+  width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center;
+  font-family:inherit;padding:0;
+}
+.inv-del:hover{border-color:var(--red);color:var(--red);background:rgba(212,106,95,.1)}
+.inv-items-empty{font-size:13px;color:var(--muted);padding:10px 2px}
+.inv-add{margin-top:8px}
+
+/* 접기 상자 안쪽 여백 */
+.inv-editor details{margin-top:14px}
+.inv-editor details textarea{margin-top:8px}
+.inv-editor .toolbar{margin-top:14px}
+
+/* ---------- 미리보기 ---------- */
+.inv-preview{position:sticky;top:82px}
+.inv-preview-head{
+  display:flex;align-items:baseline;gap:10px;justify-content:space-between;
+  margin:0 2px 8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.inv-preview-head .pct{letter-spacing:0;text-transform:none;font-weight:600}
+
+.inv-paper{
+  background:#FFFFFF;color:#1B2433;
+  border-radius:8px;padding:26px 28px 22px;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.95);
+  font-size:12.6px;line-height:1.5;letter-spacing:-0.005em;
+  min-height:520px;
+  --paper-line:#D8DEE7;
+  --paper-muted:#5C6980;
+  --paper-ink:#1B2433;
+  --paper-accent:#0B1120;
+}
+.inv-paper *{box-sizing:border-box}
+.inv-paper .muted{color:var(--paper-muted)}
+
+.paper-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--paper-accent)}
+.paper-title{font-size:26px;font-weight:800;letter-spacing:.12em;line-height:1.1;color:var(--paper-accent);text-transform:uppercase}
+.paper-title small{display:block;font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--paper-muted);margin-top:5px}
+.paper-issuer{text-align:right;max-width:52%}
+.paper-issuer .nm{font-weight:800;font-size:13.5px;color:var(--paper-accent)}
+.paper-issuer .ln{font-size:10.8px;color:var(--paper-muted);line-height:1.45}
+
+.paper-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--paper-line)}
+.paper-meta.two{grid-template-columns:1fr 1fr}
+.paper-meta div{min-width:0}
+.paper-meta dt{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);font-weight:700}
+.paper-meta dd{margin:2px 0 0;font-size:11.8px;font-weight:700;font-variant-numeric:tabular-nums;word-break:keep-all}
+
+.paper-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--paper-line)}
+.party h4{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);margin:0 0 4px}
+.party .nm{font-size:12.8px;font-weight:800;margin:0 0 2px}
+.party p{margin:0;font-size:11px;color:#33405a;line-height:1.5}
+.party p span{color:var(--paper-muted)}
+
+.paper-items{width:100%;border-collapse:collapse;font-size:11.6px;margin:4px 0 0}
+.paper-items th{
+  text-align:left;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--paper-muted);font-weight:700;background:#F2F5F9;
+  padding:7px 8px;border-bottom:1px solid var(--paper-line);
+}
+.paper-items th.n,.paper-items td.n{width:22px}
+.paper-items th.r{text-align:right}
+.paper-items td{padding:8px;border-bottom:1px solid var(--paper-line);vertical-align:top;color:var(--paper-ink)}
+.paper-items .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper-items .d{font-weight:700}
+.paper-items .s{display:block;font-size:10.2px;color:var(--paper-muted);margin-top:2px;line-height:1.4}
+.paper-items tbody tr:last-child td{border-bottom:1px solid var(--paper-line)}
+.paper-empty{color:var(--paper-muted);font-size:11.5px;padding:14px 2px}
+
+.paper-totals{margin-left:auto;width:min(300px,68%);padding-top:10px}
+.paper-totals .row{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:11.8px}
+.paper-totals .row .k{color:var(--paper-muted)}
+.paper-totals .row .v{font-variant-numeric:tabular-nums;font-weight:700}
+.paper-totals .row.sum{border-top:2px solid var(--paper-accent);margin-top:4px;padding-top:8px;font-size:15px}
+.paper-totals .row.sum .k{color:var(--paper-ink);font-weight:800}
+.paper-totals .row.sum .v{font-weight:800}
+.paper-words{margin:6px 0 0;text-align:right;font-size:10.6px;color:var(--paper-muted)}
+
+.paper-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--paper-line)}
+.paper-notes h4{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);margin:0 0 3px}
+.paper-notes p{margin:0;font-size:10.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+.paper-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:20px;padding-top:10px;border-top:1px solid var(--paper-line)}
+.paper-credit{font-size:8.6px;color:#8A94A6;letter-spacing:.02em;margin:0}
+.paper-stamp{
+  align-self:flex-start;margin-left:auto;
+  border:2px solid #C0392B;color:#C0392B;border-radius:6px;
+  padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:.18em;
+  transform:rotate(-7deg);opacity:.82;white-space:nowrap;
+}
+
+/* ---------- 퍼널 ---------- */
+.inv-funnel .grid{gap:14px}
+.inv-funnel .card p{font-size:13.5px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:980px){
+  .inv-layout{grid-template-columns:1fr}
+  .inv-preview{position:static}
+  .inv-items-head{display:none}
+  .inv-item{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;
+    grid-template-areas:"desc spec del" "qty price amt";
+    gap:6px;padding:10px;border:1px solid var(--line-soft);border-radius:9px;margin-bottom:8px;
+    background:#0A0F1C;
+  }
+  .inv-item .f-desc{grid-area:desc}
+  .inv-item .f-spec{grid-area:spec}
+  .inv-item .f-qty{grid-area:qty}
+  .inv-item .f-price{grid-area:price}
+  .inv-item .amt{grid-area:amt;align-self:center}
+  .inv-item .inv-del{grid-area:del;justify-self:end;align-self:start}
+}
+@media (max-width:680px){
+  .inv-grid2,.inv-grid3{grid-template-columns:1fr}
+  .inv-paper{padding:20px 18px 18px;font-size:12px}
+  .paper-title{font-size:21px}
+  .paper-parties,.paper-notes{grid-template-columns:1fr}
+  .paper-meta{grid-template-columns:1fr 1fr}
+  .paper-totals{width:100%}
+  .inv-toolbar .spacer{margin-left:0}
+}
+
+/* ---------- 인쇄 (A4) ---------- */
+@page{size:A4;margin:14mm 12mm}
+
+@media print{
+  html,body{background:#fff;color:#111;font-size:10.5pt}
+  .site-head,.site-foot,.skip,.inv-hero,.inv-editor,.inv-toolbar,.inv-preview-head,.inv-funnel,.hr{display:none !important}
+  main,section,.wrap{display:block;padding:0 !important;margin:0 !important;max-width:none !important;width:auto !important}
+  .inv-layout{display:block}
+  .inv-preview{position:static;border:0;padding:0;margin:0;background:none;box-shadow:none}
+  .inv-paper{
+    background:#fff;color:#111;border:0;border-radius:0;box-shadow:none;
+    padding:0;min-height:0;width:auto;font-size:10.5pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .paper-head{border-bottom:2px solid #111}
+  .paper-items tr,.paper-parties,.paper-totals{break-inside:avoid}
+  .paper-items thead{display:table-header-group}
+  .paper-items th{background:#F2F5F9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .paper-notes{break-inside:avoid}
+  .paper-stamp{opacity:1}
+  .inv-paper a{color:#111;text-decoration:none}
+}

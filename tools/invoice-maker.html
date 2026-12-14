@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적서·인보이스 만들기 — 무료 A4 인쇄·PDF 도구 | 클매 스튜디오</title>
+<meta name="description" content="견적서·인보이스·영수증을 브라우저에서 바로 만들고 A4로 인쇄하거나 PDF로 저장합니다. 항목·수량·단가·부가세 자동 계산, 한국어·English, 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://kk01091138354-bit.github.io/tools/invoice-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="클매 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="견적서·인보이스 만들기 — 무료 A4 인쇄·PDF 도구">
+<meta property="og:description" content="품목·수량·단가를 넣으면 부가세까지 자동 계산. 설치·로그인 없이 A4 인쇄와 PDF 저장.">
+<meta property="og:url" content="https://kk01091138354-bit.github.io/tools/invoice-maker.html">
+<meta property="og:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8973F'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8' stroke='%231A1206' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/invoice.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="클매 스튜디오 홈">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="b-txt"><span>클매 스튜디오</span><small>Keulmae Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#studio">스튜디오</a>
+      <a href="../index.html#tools" aria-current="page">무료 도구</a>
+      <a href="../agency.html">홈페이지 제작</a>
+      <a href="../index.html#store">상품·채널</a>
+      <a class="nav-cta" href="../agency.html#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── 히어로 ───────────────────────────────────────────── -->
+  <section class="inv-hero">
+    <div class="wrap">
+      <p class="kicker" data-i18n="kicker">무료 도구 04 · 1인 사업자</p>
+      <h1 data-i18n="title">견적서·인보이스 만들기</h1>
+      <p class="lead" data-i18n="lead">견적서·인보이스·영수증을 브라우저에서 바로 만들고 A4로 인쇄하거나 PDF로 저장합니다. 항목·수량·단가를 고치면 오른쪽 종이에 즉시 반영됩니다.</p>
+      <p class="inv-privacy"><b>개인정보</b> <span data-i18n="privacy">입력한 상호·연락처·금액은 이 브라우저에만 저장됩니다. 서버로 보내지 않고, 회원가입도 없습니다.</span></p>
+
+      <div class="inv-toolbar no-print">
+        <span class="lbl" data-i18n="mode">문서 종류</span>
+        <div class="inv-seg" role="group" aria-label="문서 종류">
+          <button type="button" id="inv-mode-quote" data-mode="quote" aria-pressed="true" data-i18n="modeQuote">견적서</button>
+          <button type="button" id="inv-mode-invoice" data-mode="invoice" aria-pressed="false" data-i18n="modeInvoice">인보이스</button>
+          <button type="button" id="inv-mode-receipt" data-mode="receipt" aria-pressed="false" data-i18n="modeReceipt">영수증</button>
+        </div>
+        <span class="lbl" data-i18n="language">언어</span>
+        <div class="inv-seg" role="group" aria-label="언어 / Language">
+          <button type="button" id="inv-lang-ko" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" id="inv-lang-en" data-lang="en" aria-pressed="false" lang="en">English</button>
+        </div>
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="inv-print" data-i18n="btnPrint">인쇄 / PDF 저장</button>
+        <span class="inv-status" id="inv-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 편집기 + 미리보기 ────────────────────────────────── -->
+  <section style="padding-top:clamp(26px,4vw,40px)">
+    <div class="wrap">
+      <div class="inv-layout">
+
+        <form class="inv-editor" id="inv-form" novalidate autocomplete="off">
+          <fieldset>
+            <legend data-i18n="secDoc">문서 정보</legend>
+            <div class="inv-grid2">
+              <div class="field">
+                <label for="inv-number" data-i18n="docNumber">문서 번호</label>
+                <input type="text" id="inv-number" data-path="number" maxlength="40" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="inv-issue" data-i18n="issueDate">발행일</label>
+                <input type="date" id="inv-issue" data-path="issueDate">
+              </div>
+              <div class="field">
+                <label for="inv-due" id="inv-due-label" data-i18n="dueDate">지급기한</label>
+                <input type="date" id="inv-due" data-path="dueDate">
+              </div>
+              <div class="field">
+                <label for="inv-currency" data-i18n="currency">통화</label>
+                <select id="inv-currency" data-path="currency">
+                  <option value="KRW">KRW · 원</option>
+                  <option value="USD">USD · $</option>
+                  <option value="EUR">EUR · €</option>
+                  <option value="JPY">JPY · ¥</option>
+                  <option value="GBP">GBP · £</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="secSupplier">공급자 (나)</legend>
+            <div class="inv-grid2">
+              <div class="field">
+                <label for="inv-s-name" data-i18n="fName">상호 또는 이름</label>
+                <input type="text" id="inv-s-name" data-path="supplier.name" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="inv-s-contact" data-i18n="fContact">담당자</label>
+                <input type="text" id="inv-s-contact" data-path="supplier.contact" maxlength="40">
+              </div>
+              <div class="field">
+                <label for="inv-s-email" data-i18n="fEmail">이메일</label>
+                <input type="text" id="inv-s-email" data-path="supplier.email" maxlength="80" inputmode="email">
+              </div>
+              <div class="field">
+                <label for="inv-s-phone" data-i18n="fPhone">전화</label>
+                <input type="text" id="inv-s-phone" data-path="supplier.phone" maxlength="40" inputmode="tel">
+              </div>
+              <div class="field">
+                <label for="inv-s-taxid" data-i18n="fTaxId">사업자등록번호 / 세금 ID</label>
+                <input type="text" id="inv-s-taxid" data-path="supplier.taxId" maxlength="40">
+              </div>
+              <div class="field">
+                <label for="inv-s-bank" data-i18n="fBank">입금 계좌</label>
+                <input type="text" id="inv-s-bank" data-path="supplier.bank" maxlength="120">
+              </div>
+              <div class="field" style="grid-column:1/-1;margin-bottom:0">
+                <label for="inv-s-address" data-i18n="fAddress">주소</label>
+                <input type="text" id="inv-s-address" data-path="supplier.address" maxlength="200">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="secClient">공급받는자 (고객)</legend>
+            <div class="inv-grid2">
+              <div class="field">
+                <label for="inv-c-name" data-i18n="fName">상호 또는 이름</label>
+                <input type="text" id="inv-c-name" data-path="client.name" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="inv-c-contact" data-i18n="fContact">담당자</label>
+                <input type="text" id="inv-c-contact" data-path="client.contact" maxlength="40">
+              </div>
+              <div class="field">
+                <label for="inv-c-email" data-i18n="fEmail">이메일</label>
+                <input type="text" id="inv-c-email" data-path="client.email" maxlength="80" inputmode="email">
+              </div>
+              <div class="field">
+                <label for="inv-c-phone" data-i18n="fPhone">전화</label>
+                <input type="text" id="inv-c-phone" data-path="client.phone" maxlength="40" inputmode="tel">
+              </div>
+              <div class="field" style="grid-column:1/-1;margin-bottom:0">
+                <label for="inv-c-address" data-i18n="fAddress">주소</label>
+                <input type="text" id="inv-c-address" data-path="client.address" maxlength="200">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="secItems">품목</legend>
+            <div class="inv-items-head" aria-hidden="true">
+              <span data-i18n="colDesc">품명</span>
+              <span data-i18n="colSpec">상세</span>
+              <span data-i18n="colQty">수량</span>
+              <span data-i18n="colPrice">단가</span>
+              <span data-i18n="colAmount">금액</span>
+              <span></span>
+            </div>
+            <div id="inv-items"></div>
+            <p class="inv-items-empty" id="inv-items-empty" data-i18n="emptyItems">품목을 추가하면 여기에 계산서가 만들어집니다.</p>
+            <button class="btn ghost sm inv-add" type="button" id="inv-add" data-i18n="addItem">+ 품목 추가</button>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="secAdjust">할인·부가세</legend>
+            <div class="inv-grid3">
+              <div class="field">
+                <label for="inv-discount-type" data-i18n="discountType">할인 방식</label>
+                <select id="inv-discount-type" data-path="discount.type">
+                  <option value="none" data-i18n="discountNone">없음</option>
+                  <option value="percent" data-i18n="discountPercent">정률 (%)</option>
+                  <option value="amount" data-i18n="discountAmount">정액</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inv-discount-value" data-i18n="discountValue">할인값</label>
+                <input type="text" id="inv-discount-value" data-path="discount.value" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="inv-vat" data-i18n="vatMode">부가세</label>
+                <select id="inv-vat" data-path="vat">
+                  <option value="standard" data-i18n="vatStandard">표준 10%</option>
+                  <option value="zero" data-i18n="vatZero">영세율 0%</option>
+                  <option value="exempt" data-i18n="vatExempt">면세</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-lite" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+              <span class="small muted" data-i18n="total">합계</span>
+              <strong id="inv-sum-total" style="font-size:1.15rem;font-variant-numeric:tabular-nums">0원</strong>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="secNotes">비고·조건</legend>
+            <div class="field">
+              <label for="inv-notes" data-i18n="notes">비고</label>
+              <textarea id="inv-notes" data-path="notes" maxlength="600" rows="3"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="inv-terms" data-i18n="terms">결제 조건</label>
+              <textarea id="inv-terms" data-path="terms" maxlength="400" rows="2"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="toolbar">
+            <button class="btn ghost sm" type="button" id="inv-export" data-i18n="btnExport">JSON 내보내기</button>
+            <button class="btn ghost sm" type="button" id="inv-import">JSON 가져오기</button>
+            <button class="btn ghost sm" type="button" id="inv-sample" data-i18n="btnSample">예시 불러오기</button>
+            <button class="btn ghost sm" type="button" id="inv-clear" data-i18n="btnClear">빈 문서로 시작</button>
+            <input type="file" id="inv-file" accept="application/json,.json" aria-label="JSON 파일 선택" hidden>
+          </div>
+
+          <details>
+            <summary data-i18n="importTitle">JSON 붙여넣기로 불러오기</summary>
+            <div class="body">
+              <label class="sr-only" for="inv-import-text">가져올 JSON</label>
+              <textarea id="inv-import-text" rows="4" spellcheck="false" data-i18n-ph="importPlaceholder" placeholder="내보낸 JSON을 여기에 붙여넣고 아래 버튼을 누르세요."></textarea>
+              <button class="btn ghost sm" type="button" id="inv-import-apply" data-i18n="importApply">붙여넣은 JSON 불러오기</button>
+            </div>
+          </details>
+        </form>
+
+        <div class="inv-preview">
+          <p class="inv-preview-head"><span data-i18n="previewTitle">A4 미리보기</span><span class="pct" id="inv-paper-note">A4 · 210 × 297 mm</span></p>
+          <article class="inv-paper" id="inv-paper" aria-live="polite"></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <!-- ── 퍼널 ─────────────────────────────────────────────── -->
+  <section class="inv-funnel band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">더 쓰기</p>
+        <h2 data-i18n="funnelTitle">이 도구가 편했다면</h2>
+        <p data-i18n="funnelDesc">같은 방식으로 만든 무료 도구와 자료를 자료실에 모아 두었습니다. 상호 링크 없이 파일만 쓰셔도 됩니다.</p>
+      </div>
+      <div class="grid g2">
+        <a class="card" href="../index.html#tools">
+          <span class="num">자료실</span>
+          <h3 data-i18n="linkLibrary">클매 스튜디오 자료실</h3>
+          <p>연말정산 계산기·자소서 점검기·여행 플래너까지, 로그인 없이 쓰는 무료 웹도구를 번호로 정리했습니다.</p>
+        </a>
+        <a class="card" href="https://keulmaestudio.itch.io/store-ledger" rel="noopener">
+          <span class="num">무료 다운로드</span>
+          <h3 data-i18n="linkLedger">Store Ledger — 여러 스토어 장부 (무료)</h3>
+          <p>itch.io·Ko-fi·BOOTH에서 파는 사람이 매출·수수료를 한 장에 모으는 무설치 HTML 도구입니다.</p>
+        </a>
+        <a class="card" href="https://kmong.com/gig/915033" rel="noopener">
+          <span class="num">제작 의뢰</span>
+          <h3 data-i18n="linkKmong">반복 업무 자동화 제작 의뢰 (크몽)</h3>
+          <p>엑셀·CSV 취합, 페이지 감시, 주간 리포트처럼 손으로 반복하는 일을 대신 만듭니다.</p>
+        </a>
+        <a class="card" href="../agency.html">
+          <span class="num">홈페이지</span>
+          <h3 data-i18n="linkAgency">홈페이지 제작·운영 대행</h3>
+          <p>원페이지 39만 원부터. 이 사이트와 이 도구가 작업 방식의 샘플입니다.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="col">
+      <strong>클매 스튜디오</strong>
+      <p style="margin:0">업무 자동화 · 홈페이지 제작 · AI 실전 콘텐츠 · 디지털 에셋.</p>
+      <nav aria-label="바닥 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="tax-check.html">연말정산 계산기</a>
+        <a href="resume-check.html">자소서 점검기</a>
+        <a href="trip-planner.html">여행 플래너</a>
+        <a href="../agency.html">홈페이지 제작</a>
+      </nav>
+    </div>
+    <div class="col">
+      <strong>연결</strong>
+      <p style="margin:0"><a href="mailto:kk01091138354@gmail.com">kk01091138354@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer">
+      <p>© <span data-year>2026</span> 클매 스튜디오 · 대한민국 (개인 스튜디오)</p>
+      <p>이 도구는 문서 작성을 돕는 서식 도구이며 세무·법률 자문이 아닙니다. 세금계산서 발행·부가세 신고는 관련 법령과 홈택스 기준을 따르세요.
+      입력값은 브라우저에서만 계산되고 서버로 전송되지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/invoice.js"></script>
+<script src="../assets/invoice-ui.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
