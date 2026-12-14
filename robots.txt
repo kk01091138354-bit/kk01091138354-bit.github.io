@@ -1,0 +1,7 @@
+# 클매 스튜디오 — robots.txt
+# 배포 주소는 빌드할 때 채워집니다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kk01091138354-bit.github.io/sitemap.xml

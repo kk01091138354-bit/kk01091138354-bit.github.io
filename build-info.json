@@ -1,0 +1,23 @@
+{
+  "built_at": "2026-12-14T10:45:57+09:00",
+  "site_url": "https://kk01091138354-bit.github.io/",
+  "placeholder_url": false,
+  "files": 15,
+  "sha256": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "404.html": "40d802bdccdec024ec51efd6db66561fe69859dcc5669f2229991663ea14a1fc",
+    "agency.html": "4c61372521049589d7a533d090fa0503d43629253b7cf4ec8915183a4ac787f3",
+    "assets/og/og-default.png": "61f20e72d5f810d5fdc8a9efdfc2f519e412e71507fadc561c258b5e04b10e65",
+    "assets/resume-ui.js": "7d6d2f94e30c7d5469f8f417a688d23f80eb182b8fcc87245fce26b84c3dd3ac",
+    "assets/resume.js": "d50b3108237dedb9d18f017472ae3563c2571a65a14165a2c7abaecf9923bfbd",
+    "assets/site.css": "7c490144222f6ba560935e00e95d727deff05ee68790ca10546f4ebd5b6dc3c1",
+    "assets/site.js": "07b6ce235766487af77b9dbb1b21e090e72b753bc16e15e5bc9e6a406b3e7a5d",
+    "assets/tax-ui.js": "244be58eda74ab332e36cc04ee4d8feb96cb0a69f44d663324b8406112972953",
+    "assets/tax.js": "6ce3e9099281834bd207d58753173f7f11767eb7521a72a7d882587762177ac7",
+    "index.html": "16d66d060e2cbaa5862a56673151a89dfd152b03ec5cf6e03b548025c6b0fe35",
+    "robots.txt": "4fcd30c4e9518a1e8640dd67de4f0c025904cd1480032f8a63126d3757394166",
+    "sitemap.xml": "c6f8c48fd683033b9f2d76dbd17142d087b624f1eafc13f53a54dfeb6ed47f0b",
+    "tools/resume-check.html": "4d791f29257b47b8b71eac04af1a4d715103b81a8dc66d2e3aa5050b40d8b4bb",
+    "tools/tax-check.html": "872efba8bf9f20fc5d6912451501b545efabd038db976d7e30dce85d67934ece"
+  }
+}

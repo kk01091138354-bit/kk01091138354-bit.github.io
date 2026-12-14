@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이력서·자기소개서 점검기 (4050 재취업) — 클매 스튜디오</title>
+<meta name="description" content="자기소개서·이력서를 붙여 넣으면 글자수(공백 포함/제외), 문장 길이, 숫자 근거, 상투적·AI 문체를 규칙으로 세어 점수와 고칠 곳을 알려 드립니다. 로그인 없음, 입력값은 전송되지 않습니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://kk01091138354-bit.github.io/tools/resume-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="클매 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이력서·자기소개서 점검기 — 클매 스튜디오">
+<meta property="og:description" content="글자수·문장 길이·숫자 근거·AI 문체를 규칙으로 점검. 4050 재취업 서류에 맞춘 무료 도구.">
+<meta property="og:url" content="https://kk01091138354-bit.github.io/tools/resume-check.html">
+<meta property="og:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8973F'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8' stroke='%231A1206' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="클매 스튜디오 홈">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="b-txt"><span>클매 스튜디오</span><small>Keulmae Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#studio">스튜디오</a>
+      <a href="../index.html#tools" aria-current="page">무료 도구</a>
+      <a href="../agency.html">홈페이지 제작</a>
+      <a href="../index.html#store">상품·채널</a>
+      <a class="nav-cta" href="../agency.html#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-top:clamp(34px,5vw,54px)">
+    <div class="wrap">
+      <p class="kicker">무료 도구 02 · 4050 재취업</p>
+      <h1 style="font-size:clamp(1.9rem,4.2vw,2.7rem)">이력서·자기소개서<br>점검기</h1>
+      <p class="lead" style="max-width:44em;margin-top:16px">
+        읽는 사람은 한 항목에 20초도 쓰지 않습니다. 그래서 첫 문장이 길거나, 숫자가 없거나,
+        어디에나 쓸 수 있는 말로 채워지면 경험의 크기가 전달되지 않습니다.
+        붙여 넣으면 그 세 가지를 규칙으로 세어 보여 드립니다.
+        <strong>입력한 글은 브라우저 밖으로 나가지 않습니다.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tool-grid">
+
+        <form id="resume-form" novalidate>
+          <fieldset>
+            <legend>검사할 글</legend>
+            <div class="field">
+              <label for="resume-text">자기소개서·이력서·경력기술서 내용을 붙여 넣으세요</label>
+              <textarea id="resume-text" name="resume-text" spellcheck="false"
+                placeholder="예) 안녕하십니까. 저는 20년 동안 제조 현장에서 품질 관리를 담당했습니다. …"></textarea>
+              <span class="hint">항목 하나씩 넣으면 더 정확합니다. 회사명·전화번호·주민등록번호 같은 개인정보는 지우고 넣으세요.</span>
+            </div>
+            <div class="field">
+              <label for="target-length">목표 글자수 (지원 항목의 제한)</label>
+              <select id="target-length" name="target-length">
+                <option value="0">모르겠음 / 제한 없음</option>
+                <option value="300">300자</option>
+                <option value="500">500자</option>
+                <option value="800">800자</option>
+                <option value="1000">1,000자</option>
+                <option value="1500">1,500자</option>
+                <option value="2000">2,000자</option>
+              </select>
+              <span class="hint">공백 포함 기준입니다. 제한이 있으면 넘치거나 모자란 정도까지 짚어 드립니다.</span>
+            </div>
+            <div class="toolbar">
+              <button class="btn" type="button" id="check-btn">검사하기</button>
+              <button class="btn ghost" type="button" id="example-btn">예시 넣어 보기</button>
+              <button class="btn ghost" type="button" id="clear-btn">지우기</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <h2>검사 결과</h2>
+
+          <div id="result-empty">
+            <p class="small muted" style="margin:0">왼쪽에 내용을 붙여 넣고 <strong>검사하기</strong>를 누르면
+            점수와 고칠 곳이 여기에 나옵니다.</p>
+          </div>
+
+          <div id="result-body" hidden>
+            <div class="score-top">
+              <span class="s" id="score-total">0</span>
+              <span class="g g-c" id="score-grade">-</span>
+            </div>
+            <p class="small" id="score-label" style="margin:0 0 2px">—</p>
+            <p class="tiny muted" id="target-line" style="margin:0">목표 글자수를 고르면 항목 제한에 맞는지도 봅니다.</p>
+
+            <div class="subs">
+              <div class="sub"><span class="l">분량 <span>/ 30</span></span><span class="v" id="sub-length">0 / 30</span></div>
+              <div class="sub"><span class="l">문장 <span>/ 25</span></span><span class="v" id="sub-sentence">0 / 25</span></div>
+              <div class="sub"><span class="l">구체성 <span>/ 25</span></span><span class="v" id="sub-concrete">0 / 25</span></div>
+              <div class="sub"><span class="l">AI 문체 <span>/ 20</span></span><span class="v" id="sub-style">0 / 20</span></div>
+            </div>
+
+            <details open style="margin-top:14px">
+              <summary>글자수·문장</summary>
+              <div class="body">
+                <div class="kv"><span class="k">공백 포함</span><span class="v" id="count-with">0자</span></div>
+                <div class="kv"><span class="k">공백 제외</span><span class="v" id="count-without">0자</span></div>
+                <div class="kv"><span class="k">단어 수</span><span class="v" id="count-words">0단어</span></div>
+                <div class="kv"><span class="k">문장 수</span><span class="v" id="count-sentences">0문장</span></div>
+                <div class="kv"><span class="k">평균 문장 길이</span><span class="v" id="count-avg">0자</span></div>
+                <div class="kv"><span class="k">가장 긴 문장</span><span class="v" id="count-max">0자</span></div>
+              </div>
+            </details>
+
+            <p class="tiny muted" style="margin-top:10px" id="analyzed-at">브라우저에서만 계산</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="grid g2" style="margin-top:26px;align-items:start">
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:6px">고칠 곳</h2>
+          <p class="small muted" style="margin:0 0 4px">먼저 고칠 것부터 나옵니다. 점수보다 이 목록을 먼저 보세요.</p>
+          <ul class="issues" id="issues"></ul>
+        </div>
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:6px">70자를 넘는 문장</h2>
+          <p class="small muted" style="margin:0 0 4px">한 문장에 두 가지를 담으면 읽는 사람이 앞을 잊습니다. 끊을 후보입니다.</p>
+          <ul class="mark-list" id="highlights"></ul>
+
+          <h2 style="font-size:1.3rem;margin:26px 0 6px">점수는 이렇게 매깁니다</h2>
+          <div class="card-lite">
+            <div class="kv"><span class="k">분량 (30)</span><span class="v">목표 글자수의 85~115%, 또는 500~1,500자</span></div>
+            <div class="kv"><span class="k">문장 (25)</span><span class="v">평균 55자 이하, 70자 초과 문장 비율</span></div>
+            <div class="kv"><span class="k">구체성 (25)</span><span class="v">숫자·성과 동사 개수, 자기 비하 표현 감점</span></div>
+            <div class="kv"><span class="k">AI 문체 (20)</span><span class="v">상투어·AI 상용구 밀도(500자당)</span></div>
+          </div>
+          <p class="tiny muted" style="margin-top:10px">
+            이 검사는 규칙 기반입니다. AI가 쓴 글을 판별하는 도구가 아니고, 규칙에 걸린 문장이 반드시 나쁜 것도 아닙니다.
+            경험의 진위·직무 적합성은 판단하지 않습니다. 최종 판단은 사람이 합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">4050에게만 해당되는 것</p>
+        <h2>경력이 길수록 &lsquo;요약&rsquo;이 점수를 바꿉니다</h2>
+        <p>20~30년 경력은 한 항목에 다 담기지 않습니다. 무엇을 남기고 무엇을 버릴지가 먼저입니다.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>연차가 아니라 기간으로</h3>
+          <p>&lsquo;오랜 경력&rsquo; 대신 &lsquo;정산 업무 12년, 월 400건 마감&rsquo;처럼 기간과 규모를 붙입니다.
+          숫자가 들어가면 같은 경력도 다르게 읽힙니다.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>최근 10년을 앞에</h3>
+          <p>먼 과거의 직무보다 지금 지원하는 직무와 닿아 있는 최근 경험을 앞에 둡니다.
+          20년 전 성과는 한 줄로 줄여도 됩니다.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>나이를 변명으로 쓰지 않기</h3>
+          <p>&lsquo;늦었지만&rsquo; &lsquo;부족하지만&rsquo;으로 시작하면 그 문장이 평가의 기준이 됩니다.
+          배운 것과 해낸 것으로 시작하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card">
+          <span class="num">준비 중</span>
+          <h3>「50대 재취업, AI로 3주에 끝내는 서류·면접 워크북」</h3>
+          <p>이 점검기에서 짚는 문제를 프롬프트 40개와 워크시트 12장으로 직접 고치는 책입니다.
+          A5 166쪽, 원고 완성. 유페이퍼·부크크 등록을 준비하고 있습니다.</p>
+          <div class="toolbar"><span class="chip">출간 준비 중</span></div>
+        </div>
+        <div class="card">
+          <span class="num">첨삭이 필요하면</span>
+          <h3>사람이 읽고 고쳐 드립니다</h3>
+          <p>규칙으로 안 잡히는 것 — 지원 직무와의 연결, 경력의 순서, 면접에서 나올 질문 — 은
+          직접 읽고 봐야 합니다. 검사 결과를 붙여서 보내 주시면 그 지점부터 짚어 드립니다.</p>
+          <div class="toolbar">
+            <a class="btn sm" href="mailto:kk01091138354@gmail.com?subject=%5B%EC%9E%90%EC%86%8C%EC%84%9C%20%EC%B2%A8%EC%82%AD%20%EB%AC%B8%EC%9D%98%5D&body=%EC%A7%80%EC%9B%90%20%EC%A7%81%EB%AC%B4%3A%0A%EA%B2%BD%EB%A0%A5%20%EC%9A%94%EC%95%BD%3A%0A%EC%A0%90%EA%B2%80%EA%B8%B0%20%EA%B2%B0%EA%B3%BC%20%EC%B2%A8%EB%B6%80%3A%0A">첨삭 문의</a>
+            <button class="btn sm ghost" type="button" data-copy="kk01091138354@gmail.com">주소 복사</button>
+            <span class="copy-ok" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="col">
+      <strong>클매 스튜디오</strong>
+      <p style="margin:0">업무 자동화 · 홈페이지 제작 · AI 실전 콘텐츠 · 디지털 에셋.</p>
+      <nav aria-label="바닥 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="tax-check.html">연말정산 계산기</a>
+        <a href="resume-check.html">자소서 점검기</a>
+        <a href="../agency.html">홈페이지 제작</a>
+      </nav>
+    </div>
+    <div class="col">
+      <strong>연결</strong>
+      <p style="margin:0"><a href="mailto:kk01091138354@gmail.com">kk01091138354@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer">
+      <p>© <span data-year>2026</span> 클매 스튜디오 · 대한민국 (개인 스튜디오)</p>
+      <p>이 점검기는 참고용입니다. 입력한 글은 브라우저에서만 처리되고 서버로 전송·저장되지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/resume.js"></script>
+<script src="../assets/resume-ui.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
