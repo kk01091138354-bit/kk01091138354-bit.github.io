@@ -220,7 +220,7 @@
       numLibrary: 'Library',
       numDownload: 'Free download',
       numWork: 'Custom work',
-      numSite: 'Website',
+      numSite: 'Service',
       linkLibrary: 'Keulmae Studio library',
       linkLibraryDesc: 'Free web tools — a tax threshold calculator, a resume checker and a trip planner — numbered in one place, no sign-in.',
       linkLedger: 'Store Ledger — multi-store bookkeeping (free)',
