@@ -1,0 +1,246 @@
+/* ==========================================================================
+   여행 토탈 플래너 — 화면 스타일 (site.css 위에 얹습니다)
+   · 외부 폰트·CDN 없음. 색은 site.css 의 토큰만 씁니다.
+   ========================================================================== */
+
+/* ---------- 탭 ---------- */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.lang-switch{display:flex;gap:2px;margin-left:8px;border:1px solid var(--line);border-radius:9px;padding:2px}
+.lang-btn{
+  appearance:none;background:transparent;border:0;color:var(--muted);font:inherit;font-size:12px;
+  font-weight:800;letter-spacing:.04em;padding:5px 8px;border-radius:7px;cursor:pointer;
+}
+.lang-btn[aria-pressed="true"]{background:var(--orange);color:#1A1206}
+.lang-btn:hover{color:var(--paper)}
+.lang-btn[aria-pressed="true"]:hover{color:#1A1206}
+.tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);margin:0 0 22px;padding-bottom:2px;
+}
+.tab{
+  appearance:none;background:transparent;border:1px solid transparent;border-bottom:0;
+  color:var(--paper-dim);font:inherit;font-size:14.5px;font-weight:700;
+  padding:10px 15px;border-radius:10px 10px 0 0;cursor:pointer;letter-spacing:-0.01em;
+}
+.tab:hover{background:var(--ink-3);color:var(--paper)}
+.tab.on{
+  background:var(--ink-2);border-color:var(--line);color:var(--orange);
+  box-shadow:inset 0 2px 0 var(--orange);
+}
+.panel[hidden]{display:none}
+
+/* ---------- 여행 정보 ---------- */
+.tripbar{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--ink-3),var(--ink-2));
+  padding:18px 20px;margin-bottom:18px;
+}
+.tripbar .row{display:grid;grid-template-columns:1.4fr 1fr .7fr .7fr 1fr .8fr;gap:12px}
+.tripbar .field{margin:0}
+.tripbar .field label{font-size:12px}
+.trip-sum{
+  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;
+  margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-soft);
+  font-size:13.5px;color:var(--muted);
+}
+.trip-sum b{color:var(--paper);font-size:14.5px}
+
+/* ---------- 일정 카드 ---------- */
+.day{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);
+  margin-bottom:14px;overflow:hidden;
+}
+.day-head{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 16px;background:var(--ink-3);border-bottom:1px solid var(--line-soft);
+}
+.day-when{display:flex;align-items:baseline;gap:9px;min-width:130px}
+.day-n{font-weight:800;font-size:15.5px;letter-spacing:-0.02em}
+.day-date{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.day-meta{display:flex;gap:14px;align-items:baseline;color:var(--muted);font-size:13px}
+.day-sum{color:var(--paper);font-weight:700;font-variant-numeric:tabular-nums}
+.day-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.day-items{padding:6px 10px 10px}
+.day-empty{
+  margin:6px;padding:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);
+  color:var(--muted);font-size:13px;text-align:center;
+}
+
+.it{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 8px;border-bottom:1px solid var(--line-soft);
+}
+.it:last-child{border-bottom:0}
+.it-time{
+  flex:none;width:48px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
+  padding-top:3px;font-variant-numeric:tabular-nums;
+}
+.it-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.it-title{font-size:14.8px;line-height:1.4;font-weight:800;letter-spacing:-0.01em}
+.it-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+.it-memo{font-size:12.5px;color:var(--paper-dim);line-height:1.55;white-space:pre-wrap}
+.it-cost{
+  flex:none;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;
+  padding-top:2px;white-space:nowrap;
+}
+.it-btns{display:flex;gap:3px;flex:none}
+.mini{
+  appearance:none;background:transparent;border:1px solid var(--line);
+  color:var(--muted);font:inherit;font-size:13px;line-height:1;
+  width:30px;height:30px;border-radius:8px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.mini:hover{background:var(--ink-3);color:var(--paper);border-color:#33507d}
+.it.done .it-title{text-decoration:line-through;color:var(--muted)}
+
+.chip.cat{flex:none;padding-top:2px;font-size:11px;letter-spacing:0}
+.cat-stay .chip.cat{color:var(--blue);border-color:rgba(124,159,224,.5);background:rgba(124,159,224,.10)}
+.cat-food .chip.cat{color:var(--orange);border-color:rgba(232,151,63,.5);background:rgba(232,151,63,.10)}
+.cat-sight .chip.cat{color:var(--green);border-color:rgba(79,169,122,.5);background:rgba(79,169,122,.10)}
+.cat-move .chip.cat{color:var(--paper-dim);border-color:var(--line);background:var(--ink-3)}
+.cat-etc .chip.cat{color:var(--muted)}
+
+/* ---------- 예산 ---------- */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.sum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.sum-box{border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:11px 13px;background:var(--ink-3)}
+.sum-box .l{font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.sum-box .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:-0.02em}
+.sum-box.good .v{color:var(--green)}
+.sum-box.bad .v{color:var(--red)}
+.bar.over i{background:var(--red)}
+#sum-note.bad{color:var(--red)}
+.rate-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rate-row .field{margin:0}
+#rate-note{display:block;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.6}
+.dutch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dutch-out{
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--ink-3);
+  padding:13px 15px;margin:12px 0 0;
+}
+.dutch-out .big-v{font-size:1.65rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.dutch-out .lbl{font-size:12px;color:var(--muted)}
+#dutch-shares{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#dutch-shares .chip{font-variant-numeric:tabular-nums}
+
+/* ---------- 체크리스트 ---------- */
+.chk{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 6px;border-bottom:1px solid var(--line-soft);
+}
+.chk:last-child{border-bottom:0}
+.chk input[type="checkbox"]{
+  width:20px;height:20px;flex:none;accent-color:var(--orange);cursor:pointer;
+}
+.chk label{flex:1;font-size:14px;line-height:1.5;cursor:pointer}
+.chk.done label{color:var(--muted);text-decoration:line-through}
+.chk .mini{width:26px;height:26px;font-size:12px}
+
+/* ---------- 생존 카드 ---------- */
+.card-group{margin-bottom:26px}
+.card-group h3{margin:0 0 12px;font-size:1.02rem;color:var(--orange)}
+.pcard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{
+  appearance:none;text-align:left;cursor:pointer;font:inherit;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--ink-2);color:var(--paper);
+  padding:16px 18px;display:flex;flex-direction:column;gap:4px;
+  transition:border-color .15s ease, transform .12s ease;
+}
+.pcard:hover{border-color:#3b5480;transform:translateY(-2px)}
+.pcard-ko{font-size:clamp(1.35rem,3.4vw,1.75rem);line-height:1.3;letter-spacing:-0.02em;font-weight:800}
+.pcard-rom{font-family:var(--mono);font-size:12.5px;color:var(--orange)}
+.pcard-en{font-size:13.5px;color:var(--paper-dim);line-height:1.5}
+
+#card-modal{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,10,18,.86);padding:20px;
+}
+#card-modal[hidden]{display:none}
+.card-sheet{
+  width:100%;max-width:620px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(180deg,var(--ink-3),var(--ink-2));
+  padding:26px 24px 22px;box-shadow:0 40px 90px -40px #000;
+}
+.card-sheet .ko{
+  display:block;font-size:clamp(2rem,7vw,3rem);line-height:1.25;font-weight:900;letter-spacing:-0.03em;
+}
+.card-sheet .rom{display:block;font-family:var(--mono);color:var(--orange);margin-top:8px;font-size:14px}
+.card-sheet .en{display:block;color:var(--paper-dim);margin-top:10px;font-size:16px}
+.card-sheet .cue{display:block;color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
+.card-sheet .reply{display:block;color:var(--green);font-size:13px;margin-top:6px}
+.card-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- 팁 ---------- */
+#tips details{background:var(--ink-2)}
+#tips details .body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.65}
+
+/* ---------- 제휴 슬롯 ---------- */
+.partner{
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  background:var(--ink-3);padding:14px 16px;display:flex;flex-direction:column;gap:8px;
+}
+.partner-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.partner p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.partner .btn{align-self:flex-start}
+.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+/* ---------- 데이터 ---------- */
+.data-box{border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);padding:20px 22px}
+.data-box h3{margin:0 0 6px}
+.data-box .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#import-text{min-height:110px}
+#storage-note{font-size:12.5px;color:var(--green);margin:0}
+#storage-note.warn{color:var(--orange)}
+#wipe-btn.armed{background:var(--red);border-color:var(--red);color:#1A1206}
+.btn.danger{background:transparent;border:1px solid rgba(212,106,95,.6);color:var(--red)}
+.btn.danger:hover{background:rgba(212,106,95,.12)}
+
+/* ---------- 토스트 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+  background:var(--ink-3);border:1px solid var(--line);color:var(--paper);
+  padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;
+  box-shadow:0 24px 60px -30px #000;opacity:0;pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;z-index:300;max-width:min(92vw,520px);
+  text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{border-color:rgba(212,106,95,.7);color:#ffd9d4}
+
+/* ---------- 설치 안내 ---------- */
+.install-note{
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--ink-3);
+  padding:14px 16px;font-size:13px;color:var(--paper-dim);line-height:1.65;
+}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+@media (max-width:900px){
+  .tripbar .row{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .partner-grid{grid-template-columns:1fr}
+  .pcard-grid{grid-template-columns:1fr}
+  .dutch-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .lang-switch{margin-left:0}
+  .tripbar .row{grid-template-columns:1fr 1fr}
+  .it{flex-wrap:wrap}
+  .it-main{flex-basis:100%;order:3}
+  .it-btns{margin-left:auto}
+  .it-cost{order:2}
+  .day-actions{width:100%;margin-left:0}
+  .sum-grid{grid-template-columns:1fr}
+  .rate-row,.dutch-grid{grid-template-columns:1fr}
+  .tabs{gap:2px}
+  .tab{padding:9px 10px;font-size:13.5px}
+}
+
+@media print{
+  .tabs,.tripbar .row,.it-btns,.day-actions,.mini,#toast{display:none !important}
+  .day{break-inside:avoid}
+}

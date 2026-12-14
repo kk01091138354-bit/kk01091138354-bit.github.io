@@ -1,0 +1,34 @@
+{
+  "name": "여행 토탈 플래너 — 클매 스튜디오",
+  "short_name": "여행 플래너",
+  "description": "일정·숙소·식당·명소·예산·체크리스트를 한 화면에서. 로그인 없이 브라우저에 자동 저장되고 오프라인에서도 열립니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "trip-planner.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "categories": ["travel", "productivity", "utilities"],
+  "icons": [
+    { "src": "trip-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "trip-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "trip-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "일정",
+      "short_name": "일정",
+      "url": "trip-planner.html#app",
+      "description": "오늘의 일정 보기"
+    },
+    {
+      "name": "코리아 생존 키트",
+      "short_name": "생존 카드",
+      "url": "trip-planner.html#app",
+      "description": "주문·알레르기 포인팅 카드"
+    }
+  ]
+}
