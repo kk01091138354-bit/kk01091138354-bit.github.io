@@ -153,43 +153,53 @@
   }
 
   /* ------------------------------------------------------------ 언어 적용 */
+  /* data-i18n(문구)과 data-i18n-attr(속성)만 가진 요소가 둘 다 있습니다.
+     속성만 가진 요소(탭 목록·메뉴의 aria-label)도 언어를 바꿀 때 함께 처리합니다. */
+  function nodeKey(el) {
+    var key = el.getAttribute('data-i18n');
+    return key || ('attr:' + el.getAttribute('data-i18n-attr'));
+  }
+
   function captureKo() {
-    var nodes = document.querySelectorAll('[data-i18n]');
+    var nodes = document.querySelectorAll('[data-i18n],[data-i18n-attr]');
     for (var i = 0; i < nodes.length; i += 1) {
       var el = nodes[i];
       var key = el.getAttribute('data-i18n');
-      if (!(key in state.koText)) state.koText[key] = el.innerHTML;
       var attrs = el.getAttribute('data-i18n-attr');
-      if (attrs && !(key + '@attr' in state.koText)) {
+      var k = nodeKey(el);
+      if (key && !(k in state.koText)) state.koText[k] = el.innerHTML;
+      if (attrs && !(k + '@attr' in state.koText)) {
         var map = {};
         attrs.split(',').forEach(function (pair) {
           var bits = pair.split(':');
           if (bits.length === 2) map[bits[0].trim()] = el.getAttribute(bits[1].trim()) || '';
         });
-        state.koText[key + '@attr'] = map;
+        state.koText[k + '@attr'] = map;
       }
     }
   }
 
   function applyLangToStatic() {
-    var nodes = document.querySelectorAll('[data-i18n]');
+    var nodes = document.querySelectorAll('[data-i18n],[data-i18n-attr]');
     for (var i = 0; i < nodes.length; i += 1) {
       var el = nodes[i];
       var key = el.getAttribute('data-i18n');
-      var value = state.lang === 'ko'
-        ? state.koText[key]
-        : (C.I18N.en[key] != null ? C.I18N.en[key] : state.koText[key]);
-      if (value == null) continue;
-      if (value.indexOf('<') >= 0 && state.lang !== 'ko') {
-        el.innerHTML = sanitizeHtml(value);
-      } else if (value.indexOf('<') >= 0) {
-        el.innerHTML = value;
-      } else {
-        el.textContent = value;
-      }
       var attrs = el.getAttribute('data-i18n-attr');
+      var k = nodeKey(el);
+      if (key) {
+        var value = state.lang === 'ko'
+          ? state.koText[k]
+          : (C.I18N.en[k] != null ? C.I18N.en[k] : state.koText[k]);
+        if (value != null) {
+          if (value.indexOf('<') >= 0) {
+            el.innerHTML = state.lang === 'ko' ? value : sanitizeHtml(value);
+          } else {
+            el.textContent = value;
+          }
+        }
+      }
       if (attrs) {
-        var saved = state.koText[key + '@attr'] || {};
+        var saved = state.koText[k + '@attr'] || {};
         attrs.split(',').forEach(function (pair) {
           var bits = pair.split(':');
           if (bits.length !== 2) return;

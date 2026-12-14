@@ -272,6 +272,8 @@ input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(1
 }
 .studio-block h2{margin:6px 0 12px;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-0.02em}
 .studio-block .studio-en{font-size:.62em;font-weight:700;color:var(--muted);letter-spacing:0}
+/* 영어 화면에서는 제목이 이미 Keulmae Studio 라 라틴 표기를 겹쳐 쓰지 않습니다. */
+html[lang="en"] .studio-block .studio-en{display:none}
 .studio-block p{margin:0;color:var(--paper-dim);font-size:14.5px;line-height:1.7}
 .studio-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .partner-links{display:flex;flex-wrap:wrap;gap:8px}
