@@ -43,6 +43,8 @@
       title: '견적서·인보이스 만들기',
       lead: '견적서·인보이스·영수증을 브라우저에서 바로 만들고 A4로 인쇄하거나 PDF로 저장합니다. 항목·수량·단가를 고치면 오른쪽 종이에 즉시 반영됩니다.',
       privacy: '입력한 상호·연락처·금액은 이 브라우저에만 저장됩니다. 서버로 보내지 않고, 회원가입도 없습니다.',
+      privacyLabel: '개인정보',
+      funnelKicker: '더 쓰기',
       mode: '문서 종류',
       modeQuote: '견적서',
       modeInvoice: '인보이스',
@@ -119,9 +121,13 @@
       funnelTitle: '이 도구가 편했다면',
       funnelDesc: '같은 방식으로 만든 무료 도구와 자료를 자료실에 모아 두었습니다. 상호 링크 없이 파일만 쓰셔도 됩니다.',
       linkLibrary: '클매 스튜디오 자료실',
+      linkLibraryDesc: '연말정산 계산기·자소서 점검기·여행 플래너까지, 로그인 없이 쓰는 무료 웹도구를 번호로 정리했습니다.',
       linkLedger: 'Store Ledger — 여러 스토어 장부 (무료)',
+      linkLedgerDesc: 'itch.io·Ko-fi·BOOTH에서 파는 사람이 매출·수수료를 한 장에 모으는 무설치 HTML 도구입니다.',
       linkKmong: '반복 업무 자동화 제작 의뢰 (크몽)',
+      linkKmongDesc: '엑셀·CSV 취합, 페이지 감시, 주간 리포트처럼 손으로 반복하는 일을 대신 만듭니다.',
       linkAgency: '홈페이지 제작·운영 대행',
+      linkAgencyDesc: '원페이지 39만 원부터. 이 사이트와 이 도구가 작업 방식의 샘플입니다.',
       previewTitle: 'A4 미리보기'
     },
     en: {
@@ -130,6 +136,8 @@
       title: 'Make a quote, invoice or receipt',
       lead: 'Create a quote, invoice or receipt in your browser, then print it on A4 or save it as PDF. Edit items, quantities and prices — the paper on the right updates as you type.',
       privacy: 'Names, contacts and amounts stay in this browser. Nothing is uploaded and there is no sign-up.',
+      privacyLabel: 'Privacy',
+      funnelKicker: 'More',
       mode: 'Document type',
       modeQuote: 'Quote',
       modeInvoice: 'Invoice',
@@ -206,9 +214,13 @@
       funnelTitle: 'If this saved you time',
       funnelDesc: 'Free tools and paid packs made the same way are collected in the studio library. No link is required to keep using the file.',
       linkLibrary: 'Keulmae Studio library',
+      linkLibraryDesc: 'Free web tools — a tax threshold calculator, a resume checker and a trip planner — numbered in one place, no sign-in.',
       linkLedger: 'Store Ledger — multi-store bookkeeping (free)',
+      linkLedgerDesc: 'An offline HTML tool that puts itch.io, Ko-fi and BOOTH sales and fees on one sheet.',
       linkKmong: 'Custom automation work (Kmong)',
+      linkKmongDesc: 'Merging spreadsheets, watching pages, weekly reports — the repetitive work done for you.',
       linkAgency: 'Website build & maintenance',
+      linkAgencyDesc: 'One-page sites from 390,000 KRW. This site and this tool are samples of how we work.',
       previewTitle: 'A4 preview'
     }
   };
