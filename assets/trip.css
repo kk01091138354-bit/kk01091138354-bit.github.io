@@ -4,6 +4,9 @@
    ========================================================================== */
 
 /* ---------- 탭 ---------- */
+/* .btn 이 display:inline-flex 를 지정하므로 [hidden] 이 밀립니다.
+   숨김 속성은 항상 이기게 고정합니다(설치 버튼·취소 버튼이 새어 나오지 않게). */
+[hidden]{display:none !important}
 .sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0,0,0,0);white-space:nowrap;border:0;
