@@ -51,6 +51,20 @@
 }
 .trip-sum b{color:var(--paper);font-size:14.5px}
 
+/* ---------- 입력: date·time·file 은 site.css 규칙 밖이라 따로 맞춰 줍니다 ---------- */
+input[type="date"],input[type="time"],input[type="file"]{
+  width:100%;background:#0A0F1C;border:1px solid var(--line);color:var(--paper);
+  border-radius:var(--radius-sm);padding:10px 12px;font:inherit;font-size:15px;
+  font-variant-numeric:tabular-nums;
+}
+input[type="date"],input[type="time"]{min-height:46px}
+input[type="file"]{font-size:13.5px;padding:9px 12px}
+input[type="date"]:focus,input[type="time"]:focus,input[type="file"]:focus{
+  outline:2px solid var(--orange);outline-offset:1px;border-color:transparent;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(1) saturate(2) hue-rotate(340deg)}
+
 /* ---------- 일정 추가(접이식) ---------- */
 .add-box{
   border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);
