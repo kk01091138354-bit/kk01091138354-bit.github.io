@@ -240,7 +240,7 @@
       addBtn.textContent = '+ ' + T('addToDay');
       var sortBtn = document.createElement('button');
       sortBtn.type = 'button';
-      sortBtn.className = 'mini';
+      sortBtn.className = 'mini wide';
       sortBtn.setAttribute('data-act', 'sort');
       sortBtn.textContent = T('btn.sortTime');
       actions.appendChild(sortBtn);
@@ -290,7 +290,12 @@
     var subBits = [];
     if (it.place) subBits.push(it.place);
     if (it.address) subBits.push(it.address);
-    if (it.booking) subBits.push((state.lang === 'en' ? 'Booking ' : '예약 ') + it.booking);
+    if (it.booking) {
+      // 이미 '예약 1234' 처럼 표기된 값에 또 붙이지 않습니다.
+      var booking = String(it.booking).trim();
+      var labelled = /^(예약|booking|reservation|confirmation)/i.test(booking);
+      subBits.push(labelled ? booking : (state.lang === 'en' ? 'Booking ' : '예약 ') + booking);
+    }
     if (subBits.length) {
       var sub = document.createElement('span');
       sub.className = 'it-sub';
