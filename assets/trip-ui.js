@@ -330,6 +330,24 @@
     return row;
   }
 
+  function openItemForm(dayIndex) {
+    var box = $('item-details');
+    if (box) box.open = true;
+    if (dayIndex != null) {
+      var sel = $('item-day');
+      if (sel) sel.value = String(dayIndex);
+    }
+    var form = $('item-form');
+    if (form && form.scrollIntoView) {
+      try { form.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  function closeItemForm() {
+    var box = $('item-details');
+    if (box) box.open = false;
+  }
+
   function fillDaySelect() {
     var sel = $('item-day');
     if (!sel) return;
@@ -408,11 +426,13 @@
     clearItemForm();
     renderDays();
     renderBudget();
+    closeItemForm();
   }
 
   function editItem(dayIndex, itemId) {
     var it = C.findItem(state.trip, dayIndex, itemId);
     if (!it) return;
+    openItemForm(dayIndex);
     state.editingId = itemId;
     $('item-id').value = itemId;
     $('item-day').value = String(dayIndex);
@@ -913,7 +933,7 @@
     var itemForm = $('item-form');
     if (itemForm) itemForm.addEventListener('submit', submitItem);
     var cancel = $('item-cancel');
-    if (cancel) cancel.addEventListener('click', function () { clearItemForm(); renderDays(); });
+    if (cancel) cancel.addEventListener('click', function () { clearItemForm(); renderDays(); closeItemForm(); });
 
     var dayList = $('day-list');
     if (dayList) {
@@ -926,11 +946,9 @@
         var act = btn.getAttribute('data-act');
         if (act === 'add') {
           clearItemForm();
-          $('item-day').value = String(dayIndex);
+          openItemForm(dayIndex);
           var title = $('item-title');
           if (title && title.focus) title.focus();
-          var form = $('item-form');
-          if (form && form.scrollIntoView) { try { form.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ } }
         } else if (act === 'sort') {
           C.sortDayByTime(state.trip, dayIndex);
           save(); renderDays();

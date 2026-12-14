@@ -806,7 +806,7 @@
       rates: defaultRates()
     });
     var rows = [
-      [0, '14:00', 'stay', en ? 'Check in: Myeongdong hotel' : '명동 호텔 체크인', 'Myeongdong', en ? 'Booking 4821-9930' : '예약 4821-9930', 600000, 'KRW'],
+      [0, '14:00', 'stay', en ? 'Check in: Myeongdong hotel' : '명동 호텔 체크인', 'Myeongdong', '4821-9930', 600000, 'KRW'],
       [0, '18:30', 'food', en ? 'Dinner: Gwangjang market' : '저녁: 광장시장', 'Gwangjang Market', '', 30000, 'KRW'],
       [1, '09:30', 'sight', en ? 'Gyeongbokgung + hanbok' : '경복궁 + 한복 대여', 'Gyeongbokgung', '', 60000, 'KRW'],
       [1, '13:00', 'food', en ? 'Lunch: Bukchon tofu house' : '점심: 북촌 두부집', 'Bukchon', '', 24000, 'KRW'],
@@ -977,7 +977,8 @@
       'trip.name': 'Trip name', 'trip.namePh': 'Tokyo, 3 nights',
       'trip.start': 'Start date', 'trip.days': 'Days', 'trip.people': 'Travellers',
       'trip.budget': 'Total budget', 'trip.currency': 'Currency',
-      'item.legend': 'Add or edit a plan', 'item.day': 'Day', 'item.time': 'Time', 'item.cat': 'Type',
+      'item.legend': 'Add or edit a plan', 'item.summary': 'Add or change a plan',
+      'item.summaryHint': 'open only when you need it', 'item.day': 'Day', 'item.time': 'Time', 'item.cat': 'Type',
       'item.title': 'Plan', 'item.titlePh': 'Gyeongbokgung, hanbok rental',
       'item.place': 'Place', 'item.address': 'Address', 'item.booking': 'Booking no.',
       'item.cost': 'Est. cost', 'item.currency': 'Currency', 'item.memo': 'Note',

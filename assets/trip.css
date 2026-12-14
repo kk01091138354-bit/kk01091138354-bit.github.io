@@ -41,7 +41,7 @@
   background:linear-gradient(180deg,var(--ink-3),var(--ink-2));
   padding:18px 20px;margin-bottom:18px;
 }
-.tripbar .row{display:grid;grid-template-columns:1.4fr 1fr .7fr .7fr 1fr .8fr;gap:12px}
+.tripbar .row{display:grid;grid-template-columns:1.2fr 1.1fr .6fr .6fr 1fr .75fr;gap:12px}
 .tripbar .field{margin:0}
 .tripbar .field label{font-size:12px}
 .trip-sum{
@@ -50,6 +50,23 @@
   font-size:13.5px;color:var(--muted);
 }
 .trip-sum b{color:var(--paper);font-size:14.5px}
+
+/* ---------- 일정 추가(접이식) ---------- */
+.add-box{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);
+  margin-bottom:18px;
+}
+.add-box>summary{
+  cursor:pointer;padding:14px 18px;font-weight:800;font-size:14.5px;color:var(--paper-dim);
+  list-style:none;display:flex;align-items:baseline;gap:10px;
+}
+.add-box>summary::-webkit-details-marker{display:none}
+.add-box>summary::before{content:"+";color:var(--orange);font-weight:900;font-size:17px;line-height:1}
+.add-box[open]>summary::before{content:"–"}
+.add-box>summary:hover{color:var(--paper)}
+.add-box[open]>summary{border-bottom:1px solid var(--line-soft);margin-bottom:6px}
+.add-box form{padding:0 18px 18px}
+.add-box .tiny{font-weight:600}
 
 /* ---------- 일정 카드 ---------- */
 .day{
