@@ -143,6 +143,25 @@
       });
     }
 
+    // 영상 설명란의 '/#3' 같은 번호 링크로 들어오면, 브라우저가 검색어를 복원해
+    // 그 카드가 숨어 있어도 번호 자리를 보여 줍니다. (복원은 load 뒤에 일어나므로 두 번 확인)
+    function revealHash() {
+      var m = /^#(\d+)$/.exec(window.location.hash);
+      if (!m) return;
+      var target = document.getElementById(m[1]);
+      if (!target) return;
+      state.cat = 'all';
+      state.q = '';
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      apply();
+      if (target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+    }
+    revealHash();
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', revealHash, { once: true });
+    }
+
     apply();
   }
 
