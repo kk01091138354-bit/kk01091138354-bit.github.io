@@ -76,6 +76,10 @@
     return '₩' + withCommas(value);
   }
 
+  function won(value) {
+    return withCommas(value) + '원';
+  }
+
   function nativeLabel(row) {
     if (row.currency === 'KRW') return moneyKRW(row.nativePrice);
     return P.formatMoney(row.nativePrice, row.currency) + ' 기준';
@@ -142,7 +146,9 @@
     setText('bd-vat', P.formatMoney(b.vat, row.currency));
     setText('bd-withholding', P.formatMoney(b.withholding, row.currency));
     setText('bd-net', P.formatMoney(b.net, row.currency));
-    setText('bd-net-krw', moneyKRW(row.netKRW));
+    setText('bd-net-krw', row.currency === 'KRW'
+      ? '원화 결제라 환산이 없습니다'
+      : '원화로 환산하면 ' + moneyKRW(row.netKRW) + ' (1' + (row.currency === 'USD' ? '달러' : '엔') + ' = ' + (row.currency === 'USD' ? state.fxUSD : state.fxJPY) + '원 기준)');
 
     var src = $('pick-source');
     if (src) {
@@ -206,9 +212,9 @@
     if (!row) return;
     var n = P.salesNeeded(state.goal, row.netKRW);
     var lines = [];
-    lines.push(moneyKRW(state.price) + '짜리를 ' + row.name + '에서 팔면 ' + moneyKRW(row.netKRW) + ' 남습니다.');
+    lines.push(won(state.price) + '짜리를 ' + row.name + '에서 팔면 ' + won(row.netKRW) + ' 남습니다.');
     lines.push('수수료 ' + P.formatPercent(row.breakdown.feeRate) + ' · 정산 ' + row.platform.payout);
-    if (n != null) lines.push('월 ' + moneyKRW(state.goal) + '을 벌려면 ' + n + '건.');
+    if (n != null) lines.push('월 ' + won(state.goal) + '을 벌려면 ' + n + '건.');
     lines.push('계산 기준 2026-12-14 · 클매 스튜디오 정산 계산기');
     setText('share-text', lines.join('\n'));
   }
