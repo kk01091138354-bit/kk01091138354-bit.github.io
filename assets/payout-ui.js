@@ -188,9 +188,13 @@
     if (sub) {
       var second = rows[1];
       var nSecond = second ? P.salesNeeded(goal, second.netKRW) : null;
-      sub.textContent = (second && nSecond != null)
-        ? '2위 ' + second.name + '은 ' + nSecond + '건 (' + (nSecond - n) + '건 ' + (nSecond > n ? '더' : '덜') + ')'
-        : '';
+      if (!second || nSecond == null) {
+        sub.textContent = '';
+      } else if (nSecond === n) {
+        sub.textContent = '2위 ' + second.name + '도 ' + nSecond + '건';
+      } else {
+        sub.textContent = '2위 ' + second.name + '은 ' + nSecond + '건 (' + Math.abs(nSecond - n) + '건 ' + (nSecond > n ? '더' : '덜') + ')';
+      }
     }
   }
 
@@ -245,9 +249,9 @@
 
     var top = rows.slice(0, 4);
     var best = top.length ? top[0].netKRW : 0;
-    var barTop = 300;
+    var barTop = 292;
     var barH = 96;
-    var gap = 34;
+    var gap = 48;
     top.forEach(function (row, i) {
       var y = barTop + i * (barH + gap);
       var width = best ? Math.max(0.04, row.netKRW / best) : 0;
@@ -270,11 +274,11 @@
 
       ctx.fillStyle = '#9AA7BF';
       ctx.font = '500 24px ' + sans;
-      ctx.fillText('수수료 ' + P.formatPercent(row.breakdown.feeRate), 96, y + barH + 26);
+      ctx.fillText('수수료 ' + P.formatPercent(row.breakdown.feeRate), 96, y + barH + 30);
     });
 
     var row = selectedRow();
-    var y2 = barTop + 4 * (barH + gap) + 30;
+    var y2 = barTop + 4 * (barH + gap) + 18;
     ctx.fillStyle = '#F5F0E7';
     ctx.font = '800 38px ' + sans;
     var n = row ? P.salesNeeded(state.goal, row.netKRW) : null;
