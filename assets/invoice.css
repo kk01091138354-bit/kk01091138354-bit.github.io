@@ -126,7 +126,7 @@
 .paper-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--paper-line)}
 .party h4{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);margin:0 0 4px}
 .party .nm{font-size:12.8px;font-weight:800;margin:0 0 2px}
-.party p{margin:0;font-size:11px;color:#33405a;line-height:1.5}
+.party p{margin:0;font-size:11px;color:#33405a;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
 .party p span{color:var(--paper-muted)}
 
 .paper-items{width:100%;border-collapse:collapse;font-size:11.6px;margin:4px 0 0}
@@ -158,7 +158,7 @@
 
 .paper-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--paper-line)}
 .paper-notes h4{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);margin:0 0 3px}
-.paper-notes p{margin:0;font-size:10.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.paper-notes p{margin:0;font-size:10.8px;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
 
 .paper-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:20px;padding-top:10px;border-top:1px solid var(--paper-line)}
 .paper-credit{font-size:8.6px;color:#8A94A6;letter-spacing:.02em;margin:0}
