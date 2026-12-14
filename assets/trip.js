@@ -964,7 +964,8 @@
 
       /* ---------- 정적 HTML 문구(data-i18n) ---------- */
       'nav.studio': 'Studio', 'nav.tools': 'Free tools', 'nav.agency': 'Websites', 'nav.store': 'Store',
-      'nav.home': 'Home',
+      'nav.home': 'Home', 'nav.label': 'Main menu', 'foot.menu': 'Footer menu',
+      'tablist.label': 'Planner tabs', 'skip': 'Skip to content',
       'hero.kicker': 'Free tool 04 — Travel',
       'hero.title': 'Trip Total Planner<br>Itinerary, budget and packing in one screen',
       'hero.lead': 'After you book the flight, what is left is three spreadsheets and a notes app. This tool keeps <strong>plans, stays, meals, sights, budget and packing</strong> on one screen, plus <strong>Korean pointing cards</strong> for ordering food and showing allergies. No login, no server: everything stays in your browser, and once it is on your home screen it opens in airplane mode.',
