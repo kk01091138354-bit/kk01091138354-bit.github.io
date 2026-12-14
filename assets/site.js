@@ -2,6 +2,7 @@
    클매 스튜디오 — 공용 스크립트 (의존성 없음)
    · 푸터의 기준 연도
    · data-copy 버튼(값 복사)
+   · 자료실: 분류 탭 + 검색 + 번호 앵커 (메인 페이지에만 있는 요소는 있으면 동작)
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,6 +13,137 @@
     } else {
       fn();
     }
+  }
+
+  /* ── 자료실 ───────────────────────────────────────────────
+     카드에 붙은 class="lib-card" id="3" 을 그대로 번호로 씁니다.
+     검색은 카드 안의 글자(제목·요약·판매처·가격)를 공백·기호를 지운 뒤 비교합니다. */
+  function initLibrary() {
+    var list = document.getElementById('lib-list');
+    if (!list) return;
+
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.lib-card'));
+    if (!cards.length) return;
+
+    var groups = Array.prototype.slice.call(list.querySelectorAll('.lib-group'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.lib-tab'));
+    var input = document.getElementById('lib-q');
+    var clearBtn = document.getElementById('lib-q-clear');
+    var result = document.getElementById('lib-result');
+    var empty = document.getElementById('lib-empty');
+    var resetBtn = document.getElementById('lib-reset');
+    var totalEl = document.getElementById('lib-total');
+
+    var state = { cat: 'all', q: '' };
+    var haystack = {};
+
+    function norm(value) {
+      return String(value == null ? '' : value)
+        .toLowerCase()
+        .replace(/[\s\u00a0]+/g, '')
+        .replace(/[·•,.\-–—()\[\]{}'"“”‘’/\\:;!?~`^*+=<>|#]/g, '');
+    }
+
+    cards.forEach(function (card) {
+      haystack[card.id] = norm(card.textContent);
+    });
+
+    function countFor(cat) {
+      if (cat === 'all') return cards.length;
+      return cards.filter(function (card) {
+        return card.getAttribute('data-cat') === cat;
+      }).length;
+    }
+
+    tabs.forEach(function (tab) {
+      var ct = tab.querySelector('.ct');
+      if (ct) ct.textContent = String(countFor(tab.getAttribute('data-filter')));
+    });
+    if (totalEl) totalEl.textContent = String(cards.length);
+
+    function labelOf(cat) {
+      var found = tabs.filter(function (tab) {
+        return tab.getAttribute('data-filter') === cat;
+      })[0];
+      return found ? (found.getAttribute('data-label') || found.textContent.trim()) : '';
+    }
+
+    function apply() {
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var catOk = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+        var qOk = !state.q || haystack[card.id].indexOf(state.q) !== -1;
+        if (catOk && qOk) {
+          card.removeAttribute('hidden');
+          shown += 1;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      // 카드가 하나도 안 남은 묶음은 제목까지 내립니다.
+      groups.forEach(function (group) {
+        var visible = Array.prototype.some.call(group.querySelectorAll('.lib-card'), function (card) {
+          return !card.hasAttribute('hidden');
+        });
+        if (visible) group.removeAttribute('hidden');
+        else group.setAttribute('hidden', '');
+      });
+
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-pressed', tab.getAttribute('data-filter') === state.cat ? 'true' : 'false');
+      });
+
+      if (empty) empty.hidden = shown !== 0;
+      if (result) {
+        if (state.q) {
+          result.textContent = '“' + input.value.trim() + '” 검색 결과 ' + shown + '개';
+        } else if (state.cat === 'all') {
+          result.textContent = '전체 ' + shown + '개';
+        } else {
+          result.textContent = labelOf(state.cat) + ' ' + shown + '개';
+        }
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.cat = tab.getAttribute('data-filter') || 'all';
+        apply();
+      });
+    });
+
+    if (input) {
+      input.addEventListener('input', function () {
+        state.q = norm(input.value);
+        if (clearBtn) clearBtn.hidden = input.value === '';
+        apply();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (!input) return;
+        input.value = '';
+        state.q = '';
+        clearBtn.hidden = true;
+        apply();
+        input.focus();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state.cat = 'all';
+        state.q = '';
+        if (input) input.value = '';
+        if (clearBtn) clearBtn.hidden = true;
+        apply();
+      });
+    }
+
+    apply();
   }
 
   ready(function () {
@@ -38,5 +170,7 @@
         done(false);
       }
     });
+
+    initLibrary();
   });
 })();
