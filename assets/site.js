@@ -160,7 +160,12 @@
       if (input) input.value = '';
       if (clearBtn) clearBtn.hidden = true;
       apply();
-      if (target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+      function jump() {
+        if (target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+      }
+      jump();
+      // 브라우저가 스크롤 위치를 복원하는 순간이 있어, 한 박자 뒤에 다시 맞춥니다.
+      window.setTimeout(jump, 120);
     }
     revealHash();
     if (document.readyState !== 'complete') {
