@@ -82,12 +82,14 @@
         }
       });
 
-      // 카드가 하나도 안 남은 묶음은 제목까지 내립니다.
+      // 카드가 하나도 안 남은 묶음은 제목까지 내리고, 남은 수만큼 숫자를 고칩니다.
       groups.forEach(function (group) {
-        var visible = Array.prototype.some.call(group.querySelectorAll('.lib-card'), function (card) {
+        var left = Array.prototype.filter.call(group.querySelectorAll('.lib-card'), function (card) {
           return !card.hasAttribute('hidden');
         });
-        if (visible) group.removeAttribute('hidden');
+        var countEl = group.querySelector('.g-count');
+        if (countEl) countEl.textContent = left.length + '개';
+        if (left.length) group.removeAttribute('hidden');
         else group.setAttribute('hidden', '');
       });
 
