@@ -4,12 +4,15 @@
    · 전략
      - 설치: 앱 껍데기(html·css·js·아이콘)를 미리 받아 둡니다.
      - 이동(navigate): 네트워크 먼저, 실패하면 캐시의 페이지.
-     - 그 외 같은 출처 GET: 캐시 먼저, 뒤에서 조용히 갱신.
-   · 버전을 올리면(CACHE 를 바꾸면) 예전 캐시는 활성화 때 지워집니다.
+     - 스타일·스크립트·매니페스트: 네트워크 먼저(작은 파일이라 체감 차이 없음),
+       실패하면 캐시. → 새로 배포한 코드가 캐시에 갇히지 않습니다.
+     - 그 밖(아이콘 등): 캐시 먼저, 뒤에서 조용히 갱신.
+   · CACHE 이름을 올리면 예전 캐시는 활성화 때 지워집니다.
+     코드·스타일을 고쳐 배포할 때는 CACHE 를 v2, v3 … 으로 함께 올리세요.
    ========================================================================== */
 'use strict';
 
-var CACHE = 'keulmae-trip-v1';
+var CACHE = 'keulmae-trip-v2';
 var SHELL = [
   './trip-planner.html',
   './trip-planner.webmanifest',
@@ -45,6 +48,36 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function putInCache(req, res) {
+  if (!res || res.status !== 200) return;
+  var copy = res.clone();
+  caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+}
+
+/** 네트워크 먼저, 실패하면 캐시. */
+function networkFirst(req, fallbackUrl) {
+  return fetch(req).then(function (res) {
+    putInCache(req, res);
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fallbackUrl ? caches.match(fallbackUrl) : undefined;
+    });
+  });
+}
+
+/** 캐시 먼저, 뒤에서 갱신(다음 방문에 새 파일). */
+function cacheFirst(req) {
+  return caches.match(req).then(function (hit) {
+    var network = fetch(req).then(function (res) {
+      putInCache(req, res);
+      return res;
+    }).catch(function () { return hit; });
+    return hit || network;
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
@@ -54,30 +87,15 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) {
-          return hit || caches.match('./trip-planner.html');
-        });
-      })
-    );
+    event.respondWith(networkFirst(req, './trip-planner.html'));
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(function (hit) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.status === 200 && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-        }
-        return res;
-      }).catch(function () { return hit; });
-      return hit || network;
-    })
-  );
+  var dest = req.destination || '';
+  if (dest === 'style' || dest === 'script' || dest === 'manifest' || /\.(css|js|webmanifest)(\?|$)/.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  event.respondWith(cacheFirst(req));
 });
