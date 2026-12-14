@@ -17,6 +17,8 @@
 
   var VERSION = 1;
   var STORAGE_KEY = 'keulmae.trip.v1';
+  /* 첫 방문 예시 여행을 보여 주고 있다는 표시(값 '1'). 사용자가 고치거나 비우면 지웁니다. */
+  var SAMPLE_KEY = 'keulmae.trip.sample';
   var MAX_JSON = 2000000; // 2MB — localStorage 한도 안쪽
 
   var CATEGORIES = ['stay', 'food', 'sight', 'move', 'etc'];
@@ -658,17 +660,22 @@
   ];
 
   /* --------------------------------------------------- 예약 제휴 '슬롯' 설정
-     지금은 status:'pending' — 링크를 만들지 않습니다.
-     승인 뒤 affiliateId 를 채우고 status:'active' 로 바꾸면 링크가 생성됩니다.
-     (파라미터 이름은 승인 시 파트너가 알려 주는 값으로 바꾸세요.) */
+     · Klook — 2026-12-14 제휴 최종 승인(aid=148088, aff_adid=1648289).
+       승인된 형식(affiliate.klook.com/redirect?aid=…&aff_adid=…&k_site=대상URL)으로 감싸서 내보냅니다.
+     · Agoda·Trip.com — 아직 심사 중(status:'pending'). 승인 전에는 링크를 만들지 않습니다.
+     승인되면 affiliateId·param 을 채우고 status:'active' 로 바꾸면 같은 자리에서 링크가 생성됩니다. */
   var PARTNERS = [
     {
       id: 'agoda', name: 'Agoda', kind: 'stay', status: 'pending', affiliateId: '', param: 'tag',
       home: 'https://www.agoda.com/', search: 'https://www.agoda.com/search?text={q}'
     },
     {
-      id: 'klook', name: 'Klook', kind: 'tour', status: 'pending', affiliateId: '', param: 'aid',
-      home: 'https://www.klook.com/', search: 'https://www.klook.com/search/?query={q}'
+      id: 'klook', name: 'Klook', kind: 'tour', status: 'active',
+      affiliateId: '148088', affAdId: '1648289',
+      redirect: 'https://affiliate.klook.com/redirect',
+      home: 'https://www.klook.com/',
+      search: 'https://www.klook.com/ko/search/result/?query={q}',
+      searchEn: 'https://www.klook.com/search/result/?query={q}'
     },
     {
       id: 'tripcom', name: 'Trip.com', kind: 'stay', status: 'pending', affiliateId: '', param: 'allianceid',
@@ -676,14 +683,38 @@
     }
   ];
 
-  function partnerLink(partner, query) {
+  /** 검색어가 있으면 검색 결과 주소, 없으면 공식 홈 주소. */
+  function partnerTarget(partner, query, lang) {
+    if (!partner) return '';
+    var tpl = (lang === 'en' && partner.searchEn) ? partner.searchEn : (partner.search || '');
+    if (query && tpl) return tpl.replace('{q}', encodeURIComponent(str(query, 80)));
+    return partner.home || '';
+  }
+
+  /** 승인된 파트너만 실제 링크를 만듭니다. 제휴 리다이렉트가 있으면 그 형식으로 감쌉니다. */
+  function partnerLink(partner, query, lang) {
     if (!partner || partner.status !== 'active') return null;
-    if (!partner.search) return null;
-    var url = partner.search.replace('{q}', encodeURIComponent(str(query, 80)));
-    if (partner.affiliateId && partner.param) {
-      url += (url.indexOf('?') >= 0 ? '&' : '?') + partner.param + '=' + encodeURIComponent(partner.affiliateId);
+    var target = partnerTarget(partner, query, lang);
+    if (!target) return null;
+    if (partner.redirect && partner.affiliateId) {
+      var url = partner.redirect + '?aid=' + encodeURIComponent(partner.affiliateId);
+      if (partner.affAdId) url += '&aff_adid=' + encodeURIComponent(partner.affAdId);
+      return url + '&k_site=' + encodeURIComponent(target);
     }
-    return url;
+    if (partner.affiliateId && partner.param) {
+      return target + (target.indexOf('?') >= 0 ? '&' : '?') + partner.param +
+        '=' + encodeURIComponent(partner.affiliateId);
+    }
+    return target;
+  }
+
+  /** 여행 이름에서 목적지만 남깁니다 — "제주 3박 4일" → "제주", "Jeju, 3 nights" → "Jeju". */
+  function destinationOf(trip) {
+    var n = str(trip && trip.name ? trip.name : '', 60);
+    n = n.replace(/\d+\s*(박|일|nights?|days?)/gi, ' ');
+    n = n.replace(/[,·|/]+/g, ' ');
+    n = n.replace(/\s+/g, ' ').trim();
+    return n;
   }
 
   var KIT = {
@@ -794,45 +825,120 @@
     return { ok: true, trip: trip };
   }
 
-  function demoTrip(lang) {
+  /* ------------------------------------------------------- 첫 방문 예시 여행
+     저장된 일정이 없을 때 첫 화면에 이 일정을 그대로 채워 보여 줍니다(맛보기).
+     금액은 모두 '예상' 값이고 실제 요금·영업시간이 아닙니다. 사용자는 그대로 고쳐 쓰거나
+     '예시 비우고 내 일정 시작'으로 비우고 자기 일정을 시작할 수 있습니다. */
+  function sampleTrip(lang) {
     var en = lang === 'en';
     var trip = createTrip({
-      name: en ? 'Seoul & Busan, 4 nights' : '서울·부산 4박 5일',
-      startDate: addDays(todayISO(), 14),
-      days: 5,
+      name: en ? 'Jeju, 3 nights' : '제주 3박 4일',
+      startDate: addDays(todayISO(), 21),
+      days: 4,
       travellers: 2,
       baseCurrency: 'KRW',
-      budget: 2400000,
+      budget: 1400000,
       rates: defaultRates()
     });
+    /* [날짜, 시간, 분류, 이름, 장소, 예약번호, 예상비용, 메모] */
     var rows = [
-      [0, '14:00', 'stay', en ? 'Check in: Myeongdong hotel' : '명동 호텔 체크인', 'Myeongdong', '4821-9930', 600000, 'KRW'],
-      [0, '18:30', 'food', en ? 'Dinner: Gwangjang market' : '저녁: 광장시장', 'Gwangjang Market', '', 30000, 'KRW'],
-      [1, '09:30', 'sight', en ? 'Gyeongbokgung + hanbok' : '경복궁 + 한복 대여', 'Gyeongbokgung', '', 60000, 'KRW'],
-      [1, '13:00', 'food', en ? 'Lunch: Bukchon tofu house' : '점심: 북촌 두부집', 'Bukchon', '', 24000, 'KRW'],
-      [2, '08:00', 'move', en ? 'KTX Seoul → Busan' : 'KTX 서울 → 부산', 'Seoul Station', '4-8821', 108800, 'KRW'],
-      [2, '13:00', 'food', en ? 'Lunch: Gukje market' : '점심: 국제시장', 'Gukje Market', '', 26000, 'KRW'],
-      [2, '16:00', 'sight', en ? 'Gamcheon culture village' : '감천문화마을', 'Gamcheon', '', 0, 'KRW'],
-      [3, '10:00', 'sight', en ? 'Haeundae beach walk' : '해운대 산책', 'Haeundae', '', 0, 'KRW'],
-      [3, '19:00', 'food', en ? 'Dinner: raw fish at Jagalchi' : '저녁: 자갈치 회', 'Jagalchi', '', 70000, 'KRW'],
-      [4, '11:00', 'move', en ? 'KTX Busan → Seoul, airport' : 'KTX 부산 → 서울, 공항', 'Busan Station', '4-8899', 108800, 'KRW']
+      [0, '08:40', 'move', en ? 'Flight: Gimpo to Jeju' : '김포 → 제주 항공',
+        en ? 'Gimpo Airport, domestic' : '김포공항 국내선', '7C-121', 148000,
+        en ? '15 kg baggage · at the gate 40 min early' : '수하물 15kg · 탑승 40분 전 도착'],
+      [0, '10:30', 'move', en ? 'Pick up the rental car' : '렌터카 인수',
+        en ? 'Jeju Airport rental car house' : '제주공항 렌터카하우스', 'RC-2211', 176000,
+        en ? '4 days, compact SUV, insurance included' : '4일 소형 SUV · 자차 보험 포함'],
+      [0, '12:30', 'food', en ? 'Lunch: pork noodle soup' : '점심: 고기국수',
+        en ? 'Noodle street, Jeju City' : '제주시 국수거리', '', 26000,
+        en ? 'Use the public car park' : '주차는 공영주차장'],
+      [0, '15:00', 'stay', en ? 'Check in (3 nights)' : '숙소 체크인 (3박)',
+        en ? 'Coastal stay in Aewol' : '애월 해안가 숙소', 'AB-77120', 420000,
+        en ? 'Check-in 15:00 · check-out 11:00' : '체크인 15:00 · 체크아웃 11:00'],
+      [0, '18:30', 'food', en ? 'Dinner: black pork BBQ' : '저녁: 흑돼지 구이',
+        en ? 'Black pork street, Aewol' : '애월 흑돼지거리', '', 64000,
+        en ? 'For two · booking advised' : '2인 · 예약 권장'],
+      [1, '09:00', 'sight', en ? 'Seongsan Ilchulbong sunrise peak' : '성산일출봉',
+        en ? 'Seongsan Ilchulbong' : '성산일출봉', '', 10000,
+        en ? 'Entry for two · 40 min round trip' : '입장료 2인 · 오르내리는 데 40분 안팎'],
+      [1, '12:00', 'food', en ? 'Lunch: seafood pot' : '점심: 해물뚝배기',
+        en ? 'Near Seongsan harbour' : '성산항 근처', '', 34000, ''],
+      [1, '14:00', 'move', en ? 'Ferry to Udo, loop the island' : '우도 배편 + 섬 한 바퀴',
+        en ? 'Seongsan ferry terminal' : '성산항 여객터미널', '', 32000,
+        en ? '15 min crossing · bring ID' : '배편 15분 · 신분증 지참'],
+      [1, '19:00', 'food', en ? 'Dinner: raw mackerel' : '저녁: 고등어회',
+        en ? 'Near Seogwipo Olle market' : '서귀포 올레시장 근처', '', 45000, ''],
+      [2, '10:00', 'sight', en ? 'Hallasan, Eorimok trail' : '한라산 어리목 탐방로',
+        en ? 'Hallasan Eorimok' : '한라산 어리목', '', 0,
+        en ? 'Free · check closures on the day' : '무료 · 통제 여부 당일 확인'],
+      [2, '13:30', 'food', en ? 'Lunch: sea-snail noodles' : '점심: 보말칼국수',
+        en ? 'Near Sanbangsan' : '산방산 근처', '', 22000, ''],
+      [2, '16:00', 'sight', en ? 'Osulloc tea fields' : '오설록 녹차밭',
+        en ? 'Osulloc Tea Museum' : '오설록 티 뮤지엄', '', 10000,
+        en ? 'Entry for two' : '2인 입장'],
+      [3, '10:00', 'etc', en ? 'Gifts at Dongmun market' : '동문시장 기념품',
+        en ? 'Dongmun market' : '동문재래시장', '', 40000,
+        en ? 'Bring some cash in small notes' : '현금은 소액권으로 준비'],
+      [3, '14:30', 'move', en ? 'Flight: Jeju to Gimpo' : '제주 → 김포 항공',
+        en ? 'Jeju Airport' : '제주공항', '7C-124', 148000,
+        en ? 'Return the car 2 hours before' : '렌터카 반납은 2시간 전']
     ];
     rows.forEach(function (r) {
       addItem(trip, r[0], {
         time: r[1], cat: r[2], title: r[3], place: r[4], booking: r[5],
-        cost: r[6], currency: r[7], memo: ''
+        cost: r[6], currency: 'KRW', memo: r[7]
       });
     });
     trip.expenses = [
-      { id: uid('e'), title: en ? 'Airport AREX (2)' : '공항철도 2인', amount: 26000, currency: 'KRW', cat: 'move' },
-      { id: uid('e'), title: en ? 'Coffee and snacks' : '커피·간식', amount: 18500, currency: 'KRW', cat: 'food' },
-      { id: uid('e'), title: en ? 'T-money top-up' : '티머니 충전', amount: 40000, currency: 'KRW', cat: 'move' }
+      { id: uid('e'), title: en ? 'Airport parking, 3 days' : '공항 주차 3일', amount: 27000, currency: 'KRW', cat: 'move' },
+      { id: uid('e'), title: en ? 'Convenience store and coffee' : '편의점·커피', amount: 12500, currency: 'KRW', cat: 'food' },
+      { id: uid('e'), title: en ? 'Fuel' : '주유', amount: 48000, currency: 'KRW', cat: 'move' }
     ];
-    trip.checklist = makeChecklist(lang);
-    trip.checklist[0].done = true;
-    trip.checklist[1].done = true;
+    var checks = en
+      ? [
+        ['Flight booked and the name checked', true],
+        ['Hotel confirmation saved offline', true],
+        ['Rental car booked · driving licence packed', true],
+        ['Check the Udo ferry times', false],
+        ['Check Hallasan trail closures', false],
+        ['Travel insurance', false],
+        ['Jeju weather and clothes', false],
+        ['Book airport parking', false]
+      ]
+      : [
+        ['항공권 예약 확인 (이름·시간)', true],
+        ['숙소 예약 확인서 저장', true],
+        ['렌터카 예약 · 운전면허 지참', true],
+        ['우도 배편 시간 확인', false],
+        ['한라산 탐방로 통제 여부 확인', false],
+        ['여행자 보험 가입', false],
+        ['제주 날씨·복장 확인', false],
+        ['공항 주차 예약', false]
+      ];
+    trip.checklist = checks.map(function (c) {
+      return { id: uid('c'), key: '', text: c[0], done: !!c[1], preset: false };
+    });
     return trip;
   }
+
+  /* 저장된 여행이 '아직 손대지 않은 예시'인지 비교할 지문(fingerprint).
+     id·저장 시각처럼 의미 없는 값은 빼고, 사용자가 고칠 수 있는 값만 담습니다. */
+  function tripSignature(trip) {
+    if (!trip) return '';
+    return JSON.stringify({
+      name: trip.name, startDate: trip.startDate, travellers: trip.travellers,
+      baseCurrency: trip.baseCurrency, budget: trip.budget, rates: trip.rates,
+      days: (trip.days || []).map(function (d) {
+        return (d.items || []).map(function (i) {
+          return [i.time, i.cat, i.title, i.place, i.address, i.booking, i.cost, i.currency, i.memo, i.done];
+        });
+      }),
+      expenses: (trip.expenses || []).map(function (x) { return [x.title, x.amount, x.currency, x.cat]; }),
+      checklist: (trip.checklist || []).map(function (c) { return [c.text, c.done]; })
+    });
+  }
+
+  /* 예전 이름 호환 — '예시 여행' 버튼은 이제 같은 맛보기 일정을 불러옵니다. */
+  function demoTrip(lang) { return sampleTrip(lang); }
 
   /* ------------------------------------------------------------------ 문구 */
   var I18N = {
@@ -873,7 +979,7 @@
       'tips.title': '교통·생활 팁',
       'data.export': 'JSON 내보내기', 'data.import': 'JSON 가져오기',
       'data.importHint': '내보낸 파일을 고르거나, 내용을 붙여 넣으세요.',
-      'data.importBtn': '가져오기', 'data.demo': '예시 여행 불러오기', 'data.wipe': '전체 지우기',
+      'data.importBtn': '가져오기', 'data.demo': '예시 일정 다시 불러오기', 'data.wipe': '전체 지우기',
       'data.wipeConfirm': '한 번 더 누르면 지웁니다',
       'data.saved': '브라우저에 자동 저장됨',
       'data.savedAt': '마지막 저장 {time}',
@@ -883,7 +989,24 @@
       'toast.deleted': '삭제했습니다.',
       'toast.exported': 'JSON 파일을 내보냈습니다.',
       'toast.imported': '여행 데이터를 가져왔습니다.',
-      'toast.demo': '예시 여행을 불러왔습니다.',
+      'toast.demo': '예시 일정을 불러왔습니다.',
+      'toast.sampleReset': '예시를 비우고 새 일정을 시작합니다.',
+      'sample.tag': '예시',
+      'sample.heading': '예시 일정을 먼저 채워 두었습니다',
+      'sample.body': '{name} 예시입니다. 그대로 고쳐 쓰면 내 일정이 되고, 오른쪽 버튼을 누르면 1초 만에 비우고 새로 시작합니다. 금액은 모두 예상값입니다.',
+      'sample.reset': '예시 비우고 내 일정 시작',
+      'sample.keep': '예시 그대로 쓰기',
+      'brand.kicker': '만든 곳',
+      'brand.title': '클매 스튜디오',
+      'brand.one': '생활·여행·재무 무료 웹도구와 업무 자동화를 만드는 1인 스튜디오입니다. 도구는 로그인 없이 무료로 열어 두고, 더 깊은 가이드와 자동화 제작으로 운영합니다.',
+      'brand.ch1': '유튜브 「장부냥」',
+      'brand.ch2': '유튜브 「K감동튜브」',
+      'brand.tools': '무료 도구 4종',
+      'brand.agency': '홈페이지 제작',
+      'brand.strip': '클매 스튜디오 — 생활·여행·재무 무료 도구를 만드는 1인 스튜디오',
+      'brand.more': '스튜디오 소개 보기',
+      'partner.search': '{q} 투어·티켓 찾기 ↗',
+      'partner.searchNone': '투어·티켓 검색 ↗',
       'toast.wiped': '모두 지웠습니다.',
       'toast.needTitle': '일정 이름을 넣어 주세요.',
       'toast.needAmount': '금액을 넣어 주세요.',
@@ -936,7 +1059,7 @@
       'tips.title': 'Getting around',
       'data.export': 'Export JSON', 'data.import': 'Import JSON',
       'data.importHint': 'Choose an exported file, or paste its contents.',
-      'data.importBtn': 'Import', 'data.demo': 'Load a sample trip', 'data.wipe': 'Erase everything',
+      'data.importBtn': 'Import', 'data.demo': 'Load the sample trip again', 'data.wipe': 'Erase everything',
       'data.wipeConfirm': 'Press once more to erase',
       'data.saved': 'Saved in this browser',
       'data.savedAt': 'Last saved {time}',
@@ -947,6 +1070,23 @@
       'toast.exported': 'JSON file exported.',
       'toast.imported': 'Trip imported.',
       'toast.demo': 'Sample trip loaded.',
+      'toast.sampleReset': 'Sample cleared. Starting a fresh trip.',
+      'sample.tag': 'Sample',
+      'sample.heading': 'We filled in a sample trip first',
+      'sample.body': 'This is the “{name}” sample. Edit it and it becomes your plan, or press the button to clear it and start your own in one tap. All amounts are estimates.',
+      'sample.reset': 'Clear the sample and start mine',
+      'sample.keep': 'Keep the sample',
+      'brand.kicker': 'Made by',
+      'brand.title': 'Keulmae Studio',
+      'brand.one': 'A one-person studio building free everyday, travel and money web tools — and the automation work behind them. The tools stay free with no login; the deeper guides and custom automation pay for them.',
+      'brand.ch1': 'YouTube “Jangbunyang”',
+      'brand.ch2': 'YouTube “K감동튜브”',
+      'brand.tools': 'All four free tools',
+      'brand.agency': 'Website work',
+      'brand.strip': 'Keulmae Studio — a one-person studio building free everyday, travel and money tools',
+      'brand.more': 'About the studio',
+      'partner.search': 'Find {q} tours and tickets ↗',
+      'partner.searchNone': 'Find tours and tickets ↗',
       'toast.wiped': 'Everything erased.',
       'toast.needTitle': 'Give the plan a name.',
       'toast.needAmount': 'Enter an amount.',
@@ -987,7 +1127,7 @@
       'item.hint': 'Everything is saved in this browser as you type.',
       'partner.num': 'Booking',
       'partner.title': 'Where to book stays and tours',
-      'partner.body': 'This planner does not book anything for you. These are plain links to the official booking sites; once an affiliate approval comes through, affiliate links go in the same slots. Right now there is no tracking and no commission.',
+      'partner.body': 'This planner does not book anything for you. Below are links out to the booking sites. Klook is an approved affiliate, so its links carry our ID and the price you pay is the same. Agoda and Trip.com are still under review, so those slots link to the official sites with no tracking and no commission.',
       'partner.foot': 'Check price, availability and refund rules on each site. This tool stores your booking details; it does not pay for them.',
       'budget.total': 'Total budget',
       'budget.byCat': 'Planned and spent by type (converted to your currency)',
@@ -1008,7 +1148,7 @@
       'tips.source': 'Checked against official sources in December 2026. Fares and rules change; check once more before you fly.',
       'kit.num': 'Full guide', 'kit.kofi': 'News on Ko-fi ↗',
       'data.exportNote': 'One trip is one file. Download it before you change phones or clear browser data; mail it to yourself or drop it in the cloud and that is your backup.',
-      'data.demoNote': 'Try the Seoul and Busan 4-night sample first. It overwrites what is here now.',
+      'data.demoNote': 'Load the Jeju 3-night sample again to look around. It overwrites what is here now.',
       'data.file': 'Choose a file', 'data.paste': 'Or paste the contents',
       'data.importNote': 'Importing replaces the whole trip. Export first if you want to keep it. Up to 2MB; broken values are trimmed on the way in.',
       'data.privacyTitle': 'Privacy',
@@ -1024,7 +1164,7 @@
       'howto.pcBody': 'The install icon in the address bar, or menu → <b>Install</b>. Keep it in its own window beside you while you travel.',
       'howto.note': 'Offline, only screens you have already opened will load. The first visit needs a connection.',
       'why.num': 'Why free', 'why.title': 'The tool is free; the links pay for it',
-      'why.body': 'No login, no ads. If an affiliate approval comes through on stay or tour links, that commission runs it. The price you pay does not change, and until then only untracked official links sit here.',
+      'why.body': 'No login, no ads. The approved Klook affiliate commission on tour and ticket links runs it; the price you pay does not change. Agoda and Trip.com links stay untracked official links until their review finishes.',
       'why.foot': 'So this tool is not for sale. Only the deeper guide is.',
       'next.num': 'Next', 'next.title': 'After the trip comes the settling up',
       'next.body': 'Leave the expense log as it is and run 1/N split in the Budget tab: it shows who overpaid and by how much. The exported JSON is the starting point for the next trip.',
@@ -1102,12 +1242,17 @@
     TRANSPORT_TIPS: TRANSPORT_TIPS,
     PARTNERS: PARTNERS,
     partnerLink: partnerLink,
+    partnerTarget: partnerTarget,
+    destinationOf: destinationOf,
     KIT: KIT,
     exportJSON: exportJSON,
     exportFileName: exportFileName,
     sanitizeTrip: sanitizeTrip,
     importJSON: importJSON,
     demoTrip: demoTrip,
+    sampleTrip: sampleTrip,
+    tripSignature: tripSignature,
+    SAMPLE_KEY: SAMPLE_KEY,
     I18N: I18N,
     translate: translate
   };

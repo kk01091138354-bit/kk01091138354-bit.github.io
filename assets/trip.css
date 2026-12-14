@@ -248,6 +248,36 @@ input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(1
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.bad{border-color:rgba(212,106,95,.7);color:#ffd9d4}
 
+/* ---------- 첫 방문 예시 안내 ---------- */
+.sample-bar{
+  display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;
+  border:1px solid rgba(232,151,63,.45);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(232,151,63,.10),rgba(232,151,63,.04));
+  padding:14px 18px;margin:0 0 18px;
+}
+.sample-bar .sb-main{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:240px}
+.sample-bar .sb-text b{display:block;font-size:14.5px;letter-spacing:-0.01em;margin-bottom:3px}
+.sample-bar .sb-text p{margin:0;font-size:13px;line-height:1.6;color:var(--paper-dim)}
+.sample-bar .sb-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- 만든 곳(브랜드) ---------- */
+.hero-made{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+.hero-made a{color:var(--orange);text-decoration:none;font-weight:700}
+.hero-made a:hover{text-decoration:underline}
+.studio-block{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px 34px;align-items:center;
+}
+.studio-block h2{margin:6px 0 12px;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-0.02em}
+.studio-block .studio-en{font-size:.62em;font-weight:700;color:var(--muted);letter-spacing:0}
+.studio-block p{margin:0;color:var(--paper-dim);font-size:14.5px;line-height:1.7}
+.studio-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.partner-links{display:flex;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  .studio-block{grid-template-columns:1fr}
+  .studio-links{justify-content:flex-start}
+}
+
 /* ---------- 설치 안내 ---------- */
 .install-note{
   border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--ink-3);

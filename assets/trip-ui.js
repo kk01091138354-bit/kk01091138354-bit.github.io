@@ -16,7 +16,9 @@
     editingId: null,
     storageOk: true,
     wipeArmed: false,
-    koText: {}
+    koText: {},
+    sampleActive: false,   // 지금 화면이 '아직 손대지 않은 예시 일정'인지
+    sampleSignature: ''    // 예시를 그대로 두었는지 비교할 지문
   };
 
   function $(id) { return document.getElementById(id); }
@@ -38,16 +40,33 @@
     try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) { /* 무시 */ }
   }
 
+  function readSampleMark() {
+    try { return window.localStorage.getItem(C.SAMPLE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function writeSampleMark(on) {
+    try {
+      if (on) window.localStorage.setItem(C.SAMPLE_KEY, '1');
+      else window.localStorage.removeItem(C.SAMPLE_KEY);
+    } catch (e) { /* 저장소 없음 */ }
+  }
+
   function loadTrip() {
     var raw = null;
     try { raw = window.localStorage.getItem(C.STORAGE_KEY); } catch (e) { state.storageOk = false; }
     if (raw) {
       var parsed = C.importJSON(raw);
-      if (parsed.ok) return parsed.trip;
+      if (parsed.ok) {
+        state.sampleActive = readSampleMark();
+        return parsed.trip;
+      }
     }
-    var fresh = C.createTrip({ days: 3, travellers: 1, baseCurrency: 'KRW' });
-    fresh.checklist = C.makeChecklist(state.lang);
-    return fresh;
+    /* 저장된 일정이 없으면 빈 화면 대신 '맛보기' 예시 일정으로 시작합니다. */
+    var sample = C.sampleTrip(state.lang);
+    state.sampleActive = true;
+    state.sampleSignature = C.tripSignature(sample);
+    writeSampleMark(true);
+    return sample;
   }
 
   function save() {
@@ -59,7 +78,49 @@
     } catch (e) {
       state.storageOk = false;
     }
+    dropSampleIfEdited();
     renderStorageNote();
+  }
+
+  /** 예시 일정을 고치면 '예시' 안내를 내립니다 — 고친 순간부터는 사용자의 일정입니다. */
+  function dropSampleIfEdited() {
+    if (!state.sampleActive || !state.sampleSignature) return;
+    if (C.tripSignature(state.trip) === state.sampleSignature) return;
+    state.sampleActive = false;
+    writeSampleMark(false);
+    renderSampleBar();
+  }
+
+  function renderSampleBar() {
+    var bar = $('sample-bar');
+    if (!bar) return;
+    bar.hidden = !state.sampleActive;
+    if (!state.sampleActive) return;
+    var name = state.trip && state.trip.name ? state.trip.name : '';
+    var body = $('sample-body');
+    if (body) body.textContent = T('sample.body', { name: name });
+  }
+
+  /** '예시 비우고 내 일정 시작' — 빈 3일 여행으로 바로 초기화합니다. */
+  function startFreshTrip() {
+    var fresh = C.createTrip({ days: 3, travellers: 1, baseCurrency: 'KRW' });
+    fresh.checklist = C.makeChecklist(state.lang);
+    state.sampleActive = false;
+    state.sampleSignature = '';
+    writeSampleMark(false);
+    applyImported(fresh);
+    showTab('planner');
+    renderSampleBar();
+    toast(T('toast.sampleReset'));
+    var name = $('trip-name');
+    if (name) { try { name.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  /** '예시 그대로 쓰기' — 안내만 내리고 예시 데이터는 그대로 둡니다. */
+  function keepSample() {
+    state.sampleActive = false;
+    writeSampleMark(false);
+    renderSampleBar();
   }
 
   function renderStorageNote() {
@@ -158,6 +219,13 @@
   function setLang(lang) {
     state.lang = lang === 'en' ? 'en' : 'ko';
     writeLang(state.lang);
+    /* 아직 손대지 않은 예시라면 고른 언어의 예시로 다시 채웁니다. */
+    if (state.sampleActive && C.tripSignature(state.trip) === state.sampleSignature) {
+      var sample = C.sampleTrip(state.lang);
+      state.trip = sample;
+      state.sampleSignature = C.tripSignature(sample);
+      save();
+    }
     applyLangToStatic();
     renderAll();
   }
@@ -734,6 +802,7 @@
     var host = $('partner-list');
     if (!host) return;
     host.textContent = '';
+    var dest = C.destinationOf(state.trip);
     C.PARTNERS.forEach(function (p) {
       var card = document.createElement('div');
       card.className = 'partner';
@@ -760,15 +829,31 @@
           ? 'We have not been approved as an affiliate yet, so we link to the official site with no tracking and no commission.'
           : '아직 제휴 승인 전이라, 추적·수수료 없는 공식 사이트로만 연결합니다. 승인 뒤에 이 자리에 제휴 링크가 들어갑니다.');
 
+      var row = document.createElement('div');
+      row.className = 'partner-links';
+
       var link = document.createElement('a');
       link.className = 'btn sm ghost';
-      link.href = p.home;
-      link.rel = 'noopener';
-      link.textContent = p.name + (state.lang === 'en' ? ' official site ↗' : ' 공식 사이트 ↗');
+      link.href = (p.status === 'active' ? C.partnerLink(p, '', state.lang) : null) || p.home;
+      link.rel = p.status === 'active' ? 'sponsored noopener' : 'noopener';
+      link.textContent = p.status === 'active'
+        ? (state.lang === 'en' ? 'Browse ' + p.name + ' ↗' : p.name + ' 투어·티켓 보기 ↗')
+        : p.name + (state.lang === 'en' ? ' official site ↗' : ' 공식 사이트 ↗');
+      row.appendChild(link);
+
+      /* 승인된 곳은 여행 목적지로 바로 검색해 줍니다 — "제주 3박 4일" → 제주 검색. */
+      if (p.status === 'active') {
+        var search = document.createElement('a');
+        search.className = 'btn sm';
+        search.href = C.partnerLink(p, dest, state.lang) || p.home;
+        search.rel = 'sponsored noopener';
+        search.textContent = dest ? T('partner.search', { q: dest }) : T('partner.searchNone');
+        row.appendChild(search);
+      }
 
       card.appendChild(top);
       card.appendChild(note);
-      card.appendChild(link);
+      card.appendChild(row);
       host.appendChild(card);
     });
   }
@@ -785,6 +870,7 @@
     renderKit();
     renderPartners();
     renderStorageNote();
+    renderSampleBar();
     setFormMode(state.editingId ? 'edit' : 'add');
   }
 
@@ -889,7 +975,11 @@
       toast(T('err.import') + ' — ' + T('err.' + res.error), true);
       return false;
     }
+    state.sampleActive = false;
+    state.sampleSignature = '';
+    writeSampleMark(false);
     applyImported(res.trip);
+    renderSampleBar();
     toast(T('toast.imported'));
     return true;
   }
@@ -1131,11 +1221,21 @@
     var demo = $('demo-btn');
     if (demo) {
       demo.addEventListener('click', function () {
-        applyImported(C.demoTrip(state.lang));
+        var sample = C.sampleTrip(state.lang);
+        state.sampleActive = true;
+        state.sampleSignature = C.tripSignature(sample);
+        writeSampleMark(true);
+        applyImported(sample);
+        renderSampleBar();
         toast(T('toast.demo'));
         showTab('planner');
       });
     }
+
+    var sampleReset = $('sample-reset');
+    if (sampleReset) sampleReset.addEventListener('click', startFreshTrip);
+    var sampleKeep = $('sample-keep');
+    if (sampleKeep) sampleKeep.addEventListener('click', keepSample);
     var wipe = $('wipe-btn');
     if (wipe) {
       wipe.addEventListener('click', function () {
@@ -1150,7 +1250,11 @@
         wipe.textContent = T('data.wipe');
         var fresh = C.createTrip({ days: 3, travellers: 1 });
         fresh.checklist = C.makeChecklist(state.lang);
+        state.sampleActive = false;
+        state.sampleSignature = '';
+        writeSampleMark(false);
         applyImported(fresh);
+        renderSampleBar();
         toast(T('toast.wiped'));
         showTab('planner');
       });
@@ -1195,6 +1299,7 @@
   function init() {
     state.lang = readLang();
     state.trip = loadTrip();
+    if (state.sampleActive) state.sampleSignature = C.tripSignature(state.trip);
     captureKo();
     bind();
     applyLangToStatic();
