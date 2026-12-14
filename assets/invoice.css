@@ -201,6 +201,25 @@
   .inv-toolbar .spacer{margin-left:0}
 }
 
+/* 좁은 화면에서는 종이의 품목 표를 카드처럼 쌓습니다.
+   (인쇄는 A4 고정이라 이 규칙의 영향을 받지 않도록 screen 으로 한정합니다.) */
+@media screen and (max-width:680px){
+  .paper-items,.paper-items tbody{display:block}
+  .paper-items thead{display:none}
+  .paper-items tr{
+    display:grid;grid-template-columns:1fr auto;gap:0 8px;
+    padding:7px 0;border-bottom:1px solid var(--paper-line);
+  }
+  .paper-items td{padding:0;border:0}
+  .paper-items td:nth-child(1){display:none}
+  .paper-items td:nth-child(2){grid-area:1/1/2/2;font-weight:700}
+  .paper-items td:nth-child(5){grid-area:1/2/2/3;text-align:right;font-weight:700;white-space:nowrap}
+  .paper-items td:nth-child(3){grid-area:2/1/3/2;font-size:10.5px;color:var(--paper-muted)}
+  .paper-items td:nth-child(4){grid-area:2/2/3/3;text-align:right;font-size:10.5px;color:var(--paper-muted);white-space:nowrap}
+  .paper-items td:nth-child(4)::before{content:"@ "}
+  .paper-items td.paper-empty{grid-column:1/-1}
+}
+
 /* ---------- 인쇄 (A4) ---------- */
 @page{size:A4;margin:14mm 12mm}
 
