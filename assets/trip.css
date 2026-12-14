@@ -78,6 +78,9 @@ input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(1
 .add-box>summary::before{content:"+";color:var(--orange);font-weight:900;font-size:17px;line-height:1}
 .add-box[open]>summary::before{content:"–"}
 .add-box>summary:hover{color:var(--paper)}
+/* Chrome은 접힌 <details> 안쪽을 레이아웃에는 남겨 두므로, 접힌 폼은 확실히 감춥니다
+   (접힌 상태에서 날짜·분류 콤보박스 모서리가 비쳐 나오는 것을 막음). */
+.add-box:not([open])>form{display:none}
 .add-box[open]>summary{border-bottom:1px solid var(--line-soft);margin-bottom:6px}
 .add-box form{padding:0 18px 18px}
 .add-box .tiny{font-weight:600}
