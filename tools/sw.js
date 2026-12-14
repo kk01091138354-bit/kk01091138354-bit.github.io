@@ -7,12 +7,12 @@
      - 스타일·스크립트·매니페스트: 네트워크 먼저(작은 파일이라 체감 차이 없음),
        실패하면 캐시. → 새로 배포한 코드가 캐시에 갇히지 않습니다.
      - 그 밖(아이콘 등): 캐시 먼저, 뒤에서 조용히 갱신.
-   · CACHE 이름은 build.py 가 빌드 시각으로 채웁니다(20261214121119).
+   · CACHE 이름은 build.py 가 빌드 시각으로 채웁니다(20261214121212).
      배포할 때마다 이름이 바뀌므로 새 캐시가 설치되고 예전 캐시는 지워집니다.
    ========================================================================== */
 'use strict';
 
-var CACHE = 'keulmae-trip-20261214121119';
+var CACHE = 'keulmae-trip-20261214121212';
 var SHELL = [
   './trip-planner.html',
   './trip-planner.webmanifest',
@@ -54,9 +54,15 @@ function putInCache(req, res) {
   caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
 }
 
-/** 네트워크 먼저, 실패하면 캐시. */
+/** 네트워크 먼저(캐시 재검증), 실패하면 캐시. */
 function networkFirst(req, fallbackUrl) {
-  return fetch(req).then(function (res) {
+  /* GitHub Pages 가 자산을 10분간 캐시하도록 알려 줍니다(max-age=600).
+     그대로 쓰면 배포 직후에도 옛 파일이 최대 10분 남습니다.
+     서비스 워커에서만 'no-cache'(=서버에 바뀌었는지 물어보기)로 요청합니다.
+     바뀌지 않았으면 304라서 비용은 거의 없습니다. */
+  var fresh;
+  try { fresh = new Request(req, { cache: 'no-cache' }); } catch (e) { fresh = req; }
+  return fetch(fresh).then(function (res) {
     putInCache(req, res);
     return res;
   }).catch(function () {
