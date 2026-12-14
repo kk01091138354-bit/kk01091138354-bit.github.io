@@ -38,6 +38,10 @@ body{
   line-height:1.65;
   letter-spacing:-0.01em;
   -webkit-font-smoothing:antialiased;
+  /* 한국어는 낱자 단위로 끊기면 '만들니/다.'처럼 단어 중간에서 줄이 바뀝니다.
+     어절(띄어쓰기) 단위로만 끊고, 넘칠 수밖에 없는 긴 토큰만 강제로 나눕니다. */
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 
 img,svg{max-width:100%;display:block}
