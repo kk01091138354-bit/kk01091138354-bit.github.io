@@ -172,7 +172,8 @@
         var map = {};
         attrs.split(',').forEach(function (pair) {
           var bits = pair.split(':');
-          if (bits.length === 2) map[bits[0].trim()] = el.getAttribute(bits[1].trim()) || '';
+          /* 짝은 '속성이름:i18n키' 입니다. 값을 읽을 때는 속성이름(bits[0])으로 읽어야 합니다. */
+          if (bits.length === 2) map[bits[0].trim()] = el.getAttribute(bits[0].trim()) || '';
         });
         state.koText[k + '@attr'] = map;
       }
