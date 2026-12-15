@@ -722,7 +722,11 @@
     nameKo: '『서울·한국 인사이더 여행 키트 2027』',
     nameEn: 'Seoul & Korea Insider Travel Kit (2027)',
     priceUsd: 14.9,
-    status: 'preparing',
+    priceKofiUsd: 13.9,
+    /** 2026-12-15 00:30 itch.io·Ko-fi에 실제 공개된 상품입니다(스토어 페이지에서 확인). */
+    status: 'published',
+    itchUrl: 'https://keulmaestudio.itch.io/seoul-korea-insider-travel-kit-2027?utm_source=keulmae_tools&utm_medium=detail_card&utm_campaign=trip_planner_travel_kit',
+    kofiUrl: 'https://ko-fi.com/s/0a5b6c623c?utm_source=keulmae_tools&utm_medium=detail_card&utm_campaign=trip_planner_travel_kit',
     contentsKo: [
       '가이드 PDF 59쪽 — 2026년 12월에 직접 확인한 숫자로 쓴 영문 가이드',
       '예산·일정 자동 계산 워크북 11탭 (엑셀·구글시트)',
@@ -1019,8 +1023,13 @@
       'err.not_a_trip': '이 앱의 여행 파일이 아닙니다.',
       'err.import': '가져오지 못했습니다',
       'kit.title': '풀버전이 필요하면',
-      'kit.cta': '출시 알림 받기',
-      'kit.status': '지금은 준비 중입니다 — 무료 도구는 계속 무료로 씁니다.'
+      'kit.cta': 'itch.io에서 사기 ↗',
+      'kit.status': '지금 판매 중입니다 — itch.io $14.90 · Ko-fi $13.90. 이 플래너는 계속 무료입니다.',
+      'cta.kicker': '예산 다음에',
+      'cta.title': '일정과 예산이 나왔다면, 예약 전에 확인할 것들',
+      'cta.body': '공항철도 요금, 1/N 계산, 약국·식당에서 보여 주는 한국어 카드 16장까지 담은 59쪽 영문 가이드와 11탭 예산 워크북을 판매 중입니다. 이 플래너에서 계산한 값 그대로 넣어 씁니다.',
+      'cta.btn': 'itch.io에서 보기 ↗',
+      'cta.note': '이 플래너는 계속 무료입니다. 링크에 붙은 표시는 유입 경로만 알려 주며, 여행 정보와는 무관합니다.'
     },
     en: {
       'app.name': 'Trip Total Planner',
@@ -1099,8 +1108,13 @@
       'err.not_a_trip': 'That is not a trip file from this app.',
       'err.import': 'Could not import',
       'kit.title': 'Want the full guide?',
-      'kit.cta': 'Get launch updates',
-      'kit.status': 'Still in preparation — the free tools stay free.',
+      'kit.cta': 'Buy on itch.io ↗',
+      'kit.status': 'On sale now — $14.90 on itch.io, $13.90 on Ko-fi. This planner stays free.',
+      'cta.kicker': 'After the budget',
+      'cta.title': 'Plan and budget done — now the things to check before you book',
+      'cta.body': 'A 59-page English guide with airport train fares, 1/N splits and 16 Korean pointing cards for pharmacies and restaurants, plus an 11-tab budget workbook. The numbers you just worked out go straight into it.',
+      'cta.btn': 'See it on itch.io ↗',
+      'cta.note': 'This planner stays free. The tag on the link only names where the click came from; it carries none of your trip.',
 
       /* ---------- 정적 HTML 문구(data-i18n) ---------- */
       'nav.studio': 'Studio', 'nav.tools': 'Free tools', 'nav.agency': 'Websites', 'nav.store': 'Store',
@@ -1146,7 +1160,7 @@
       'korea.lead': 'When the menu has no photos, when the driver does not read English, when explaining symptoms to a pharmacist is too hard. Turn the screen up and point at the Korean. How to say it, and what the other person will probably say back, are both here.',
       'tips.title': 'Getting around and daily life',
       'tips.source': 'Checked against official sources in December 2026. Fares and rules change; check once more before you fly.',
-      'kit.num': 'Full guide', 'kit.kofi': 'News on Ko-fi ↗',
+      'kit.num': 'Full guide', 'kit.kofi': 'Ko-fi ($13.90) ↗',
       'data.exportNote': 'One trip is one file. Download it before you change phones or clear browser data; mail it to yourself or drop it in the cloud and that is your backup.',
       'data.demoNote': 'Load the Jeju 3-night sample again to look around. It overwrites what is here now.',
       'data.file': 'Choose a file', 'data.paste': 'Or paste the contents',

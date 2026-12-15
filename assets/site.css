@@ -452,6 +452,24 @@ details .body p:last-child{margin-bottom:0}
 }
 .lib-empty p{margin:0;font-size:13.5px;color:var(--paper-dim);line-height:1.6}
 
+/* ---------- 결과 화면 → 유료 상품 1개 (2026-12-15) ----------
+   무료 도구의 결과 바로 아래에 '이어서 쓸 유료 상품' 하나만 두는 자리.
+   도구마다 이 블록은 하나뿐이며(data-cta="result"), 링크에는 UTM이 붙습니다. */
+.cta-result{
+  margin-top:18px;padding:16px 18px;border:1px solid rgba(232,151,63,.42);
+  border-radius:var(--radius);background:linear-gradient(180deg,rgba(232,151,63,.10),rgba(232,151,63,.02));
+}
+.cta-result .cr-kicker{
+  display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:6px;
+}
+.cta-result h3{font-size:1.02rem;margin:0 0 6px}
+.cta-result p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--paper-dim)}
+.cta-result .cr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cta-result .cr-price{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:var(--paper)}
+.cta-result .cr-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.tool-grid + .cta-result{margin-top:22px}
+
 /* ---------- diet of small screens ---------- */
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;align-items:start}
@@ -493,6 +511,9 @@ details .body p:last-child{margin-bottom:0}
   section{padding:14px 0;break-inside:avoid}
   .lib-bar,.lib-empty{display:none !important}
   .lib-card{break-inside:avoid;border-color:#ccc;background:#fff}
+  .cta-result{border-color:#ccc;background:#fff}
+  .cta-result p,.cta-result .cr-note,.cta-result .cr-price{color:#333}
+  .cta-result .cr-kicker{color:#8a4f00}
   .lib-sum,.lib-trust,.lib-kind{color:#333}
   .trust{border-color:#ccc;background:#fff}
   .trust li span,.trust-head span,.trust .more{color:#333}
