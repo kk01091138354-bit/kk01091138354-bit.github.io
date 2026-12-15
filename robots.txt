@@ -4,4 +4,20 @@
 User-agent: *
 Allow: /
 
+# AI 검색 인용 크롤러 — 검색 결과에 인용될 수 있도록 명시적으로 허용합니다. (2026-12-15)
+#  · OAI-SearchBot  : ChatGPT 검색 인용을 결정하는 크롤러
+#  · Claude-SearchBot: Claude 검색 기능 인용을 결정하는 크롤러
+#  · PerplexityBot  : Perplexity 검색 인덱스
+# 학습 전용 크롤러(GPTBot·ClaudeBot·CCBot·Google-Extended)는 아래 '*' 규칙대로 허용 상태이며,
+# 학습 허용 여부를 바꾸려면 이 파일에 별도 규칙을 추가합니다.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://kk01091138354-bit.github.io/sitemap.xml
