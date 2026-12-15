@@ -279,6 +279,24 @@ details .body p:last-child{margin-bottom:0}
 .note strong{color:var(--paper)}
 .note.gray{border-left-color:var(--line);background:var(--ink-3)}
 
+/* ---------- 신뢰·차별점 배너 (서버로 보내지 않는 도구) ---------- */
+.trust{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--ink-2);
+  padding:18px 20px 16px;margin-top:22px;
+}
+.trust-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.trust-head h3{margin:0;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.trust-head span{font-size:12px;color:var(--muted)}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px}
+.trust li{border-left:2px solid var(--orange);padding-left:12px}
+.trust li b{display:block;font-size:13.8px;font-weight:800;color:var(--paper);margin-bottom:4px}
+.trust li span{display:block;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.trust .more{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.trust .more a{color:var(--paper-dim)}
+.trust .more a:hover{color:var(--orange)}
+@media (max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.trust ul{grid-template-columns:1fr;gap:12px}}
+
 /* ---------- score display (resume tool) ---------- */
 .score-top{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px}
 .score-top .s{font-size:3.4rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
@@ -476,5 +494,7 @@ details .body p:last-child{margin-bottom:0}
   .lib-bar,.lib-empty{display:none !important}
   .lib-card{break-inside:avoid;border-color:#ccc;background:#fff}
   .lib-sum,.lib-trust,.lib-kind{color:#333}
+  .trust{border-color:#ccc;background:#fff}
+  .trust li span,.trust-head span,.trust .more{color:#333}
   .lib-no{background:#8a4f00;color:#fff}
 }
