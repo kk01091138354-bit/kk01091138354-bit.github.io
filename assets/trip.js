@@ -662,7 +662,13 @@
   /* --------------------------------------------------- 예약 제휴 '슬롯' 설정
      · Klook — 2026-12-14 제휴 최종 승인(aid=148088, aff_adid=1648289).
        승인된 형식(affiliate.klook.com/redirect?aid=…&aff_adid=…&k_site=대상URL)으로 감싸서 내보냅니다.
-     · Agoda·Trip.com — 아직 심사 중(status:'pending'). 승인 전에는 링크를 만들지 않습니다.
+     · Trip.com — 2026-12-15 11:27 제휴 승인. Alliance ID 11726226 · Site ID 338403836.
+       대시보드가 만들어 준 링크의 추적 파라미터를 그대로 씁니다: `Allianceid` + `SID`(대소문자 유지).
+       숙소 목록은 `?keyword=검색어` 가 아니라 **`?city=도시ID`** 로만 결과가 나옵니다
+       (keyword 형식은 2026-12-15 실제로 열어 보니 "0 properties found"). 그래서 아래 cityIds 표를 씁니다.
+       표에 없는 목적지는 추적된 숙소 첫 화면(searchFallback)으로 보내고, 화면에서는 목적지를 걸지 않은
+       버튼으로 보여 줍니다(작동하지 않는 검색인 척하지 않습니다).
+     · Agoda — 아직 심사 중(status:'pending'). 승인 전에는 링크를 만들지 않습니다.
      승인되면 affiliateId·param 을 채우고 status:'active' 로 바꾸면 같은 자리에서 링크가 생성됩니다. */
   var PARTNERS = [
     {
@@ -678,17 +684,60 @@
       searchEn: 'https://www.klook.com/search/result/?query={q}'
     },
     {
-      id: 'tripcom', name: 'Trip.com', kind: 'stay', status: 'pending', affiliateId: '', param: 'allianceid',
-      home: 'https://www.trip.com/', search: 'https://www.trip.com/hotels/list?keyword={q}'
+      id: 'tripcom', name: 'Trip.com', kind: 'stay', status: 'active',
+      affiliateId: '11726226', param: 'Allianceid',
+      extraParams: [['SID', '338403836'], ['trip_sub1', 'trip-planner']],
+      home: 'https://www.trip.com/',
+      search: 'https://www.trip.com/hotels/list?city={city}',
+      searchFallback: 'https://www.trip.com/hotels',
+      /** 2026-12-15 Trip.com 제휴 대시보드 링크 생성기에서 발급받은 도시 ID(도시명 소문자·공백 제거 키). */
+      cityIds: {
+        seoul: 274, '서울': 274,
+        jeju: 737, '제주': 737, '제주시': 737, '제주도': 737,
+        busan: 253, '부산': 253,
+        tokyo: 228, '도쿄': 228,
+        osaka: 219, '오사카': 219,
+        fukuoka: 248, '후쿠오카': 248,
+        bangkok: 359, '방콕': 359,
+        danang: 1356, '다낭': 1356,
+        taipei: 617, '타이베이': 617
+      }
     }
   ];
+
+  /** 목적지 이름에서 Trip.com 도시 ID 를 찾습니다. 모르면 빈 문자열. */
+  function cityIdOf(partner, query) {
+    if (!partner || !partner.cityIds) return '';
+    var key = String(query == null ? '' : query).toLowerCase().replace(/\s+/g, '');
+    if (!key) return '';
+    if (partner.cityIds[key] != null) return partner.cityIds[key];
+    var found = '';
+    Object.keys(partner.cityIds).some(function (name) {
+      if (name.length > 1 && key.indexOf(name) >= 0) { found = partner.cityIds[name]; return true; }
+      return false;
+    });
+    return found;
+  }
 
   /** 검색어가 있으면 검색 결과 주소, 없으면 공식 홈 주소. */
   function partnerTarget(partner, query, lang) {
     if (!partner) return '';
     var tpl = (lang === 'en' && partner.searchEn) ? partner.searchEn : (partner.search || '');
-    if (query && tpl) return tpl.replace('{q}', encodeURIComponent(str(query, 80)));
+    if (query && tpl) {
+      if (tpl.indexOf('{city}') >= 0) {
+        var cid = cityIdOf(partner, str(query, 80));
+        if (!cid) return partner.searchFallback || partner.home || '';
+        return tpl.split('{city}').join(String(cid));
+      }
+      if (tpl.indexOf('{q}') >= 0) return tpl.replace('{q}', encodeURIComponent(str(query, 80)));
+    }
     return partner.home || '';
+  }
+
+  /** 주소에 추적 파라미터를 붙입니다(값이 비면 붙이지 않음). */
+  function appendParam(url, name, value) {
+    if (!url || !name || value == null || value === '') return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + name + '=' + encodeURIComponent(String(value));
   }
 
   /** 승인된 파트너만 실제 링크를 만듭니다. 제휴 리다이렉트가 있으면 그 형식으로 감쌉니다. */
@@ -701,11 +750,10 @@
       if (partner.affAdId) url += '&aff_adid=' + encodeURIComponent(partner.affAdId);
       return url + '&k_site=' + encodeURIComponent(target);
     }
-    if (partner.affiliateId && partner.param) {
-      return target + (target.indexOf('?') >= 0 ? '&' : '?') + partner.param +
-        '=' + encodeURIComponent(partner.affiliateId);
-    }
-    return target;
+    var link = target;
+    if (partner.affiliateId && partner.param) link = appendParam(link, partner.param, partner.affiliateId);
+    (partner.extraParams || []).forEach(function (pair) { link = appendParam(link, pair[0], pair[1]); });
+    return link;
   }
 
   /** 여행 이름에서 목적지만 남깁니다 — "제주 3박 4일" → "제주", "Jeju, 3 nights" → "Jeju". */
@@ -1011,6 +1059,14 @@
       'brand.more': '스튜디오 소개 보기',
       'partner.search': '{q} 투어·티켓 찾기 ↗',
       'partner.searchNone': '투어·티켓 검색 ↗',
+      'partner.staySearch': '{q} 숙소 찾기 ↗',
+      'partner.staySearchNone': '숙소 검색 ↗',
+      'partner.num': '예약',
+      'partner.title': '숙소·투어는 어디서 예약하나요',
+      'partner.body': 'Klook과 Trip.com은 제휴가 승인되어 링크에 제휴 ID가 붙고, 예약이 완료되면 스튜디오가 수수료를 받습니다 — 결제 금액은 같습니다. Agoda는 아직 심사 중이라 추적·수수료 없는 공식 링크입니다. 이 플래너는 예약을 대신하지 않습니다.',
+      'partner.foot': '가격·재고·환불 규정은 각 사이트에서 직접 확인하세요. 이 도구는 예약 정보를 저장할 뿐 결제하지 않습니다.',
+      'partner.browseStay': '{name} 숙소 보기 ↗',
+      'partner.browseTour': '{name} 투어·티켓 보기 ↗',
       'toast.wiped': '모두 지웠습니다.',
       'toast.needTitle': '일정 이름을 넣어 주세요.',
       'toast.needAmount': '금액을 넣어 주세요.',
@@ -1096,6 +1152,10 @@
       'brand.more': 'About the studio',
       'partner.search': 'Find {q} tours and tickets ↗',
       'partner.searchNone': 'Find tours and tickets ↗',
+      'partner.staySearch': 'Find {q} stays ↗',
+      'partner.staySearchNone': 'Find stays ↗',
+      'partner.browseStay': 'Hotels on {name} ↗',
+      'partner.browseTour': 'Tours on {name} ↗',
       'toast.wiped': 'Everything erased.',
       'toast.needTitle': 'Give the plan a name.',
       'toast.needAmount': 'Enter an amount.',
@@ -1141,7 +1201,7 @@
       'item.hint': 'Everything is saved in this browser as you type.',
       'partner.num': 'Booking',
       'partner.title': 'Where to book stays and tours',
-      'partner.body': 'This planner does not book anything for you. Below are links out to the booking sites. Klook is an approved affiliate, so its links carry our ID and the price you pay is the same. Agoda and Trip.com are still under review, so those slots link to the official sites with no tracking and no commission.',
+      'partner.body': 'This planner does not book anything for you. Below are links out to the booking sites. Klook and Trip.com are approved affiliates, so their links carry our ID and the price you pay is the same. Agoda is still under review, so that slot links to the official site with no tracking and no commission.',
       'partner.foot': 'Check price, availability and refund rules on each site. This tool stores your booking details; it does not pay for them.',
       'budget.total': 'Total budget',
       'budget.byCat': 'Planned and spent by type (converted to your currency)',
@@ -1178,7 +1238,7 @@
       'howto.pcBody': 'The install icon in the address bar, or menu → <b>Install</b>. Keep it in its own window beside you while you travel.',
       'howto.note': 'Offline, only screens you have already opened will load. The first visit needs a connection.',
       'why.num': 'Why free', 'why.title': 'The tool is free; the links pay for it',
-      'why.body': 'No login, no ads. The approved Klook affiliate commission on tour and ticket links runs it; the price you pay does not change. Agoda and Trip.com links stay untracked official links until their review finishes.',
+      'why.body': 'No login, no ads. The approved Klook and Trip.com affiliate commissions on tour, ticket and hotel links run it; the price you pay does not change. Agoda links stay untracked official links until its review finishes.',
       'why.foot': 'So this tool is not for sale. Only the deeper guide is.',
       'next.num': 'Next', 'next.title': 'After the trip comes the settling up',
       'next.body': 'Leave the expense log as it is and run 1/N split in the Budget tab: it shows who overpaid and by how much. The exported JSON is the starting point for the next trip.',
@@ -1257,6 +1317,7 @@
     PARTNERS: PARTNERS,
     partnerLink: partnerLink,
     partnerTarget: partnerTarget,
+    cityIdOf: cityIdOf,
     destinationOf: destinationOf,
     KIT: KIT,
     exportJSON: exportJSON,

@@ -843,22 +843,28 @@
       var row = document.createElement('div');
       row.className = 'partner-links';
 
+      var stay = p.kind === 'stay';
       var link = document.createElement('a');
       link.className = 'btn sm ghost';
       link.href = (p.status === 'active' ? C.partnerLink(p, '', state.lang) : null) || p.home;
       link.rel = p.status === 'active' ? 'sponsored noopener' : 'noopener';
       link.textContent = p.status === 'active'
-        ? (state.lang === 'en' ? 'Browse ' + p.name + ' ↗' : p.name + ' 투어·티켓 보기 ↗')
+        ? T(stay ? 'partner.browseStay' : 'partner.browseTour', { name: p.name })
         : p.name + (state.lang === 'en' ? ' official site ↗' : ' 공식 사이트 ↗');
       row.appendChild(link);
 
-      /* 승인된 곳은 여행 목적지로 바로 검색해 줍니다 — "제주 3박 4일" → 제주 검색. */
+      /* 승인된 곳은 여행 목적지로 바로 검색해 줍니다 — "제주 3박 4일" → 제주 검색.
+         도시 ID 표가 있는 파트너(Trip.com)는 표에 있는 목적지만 걸고, 모르는 목적지는
+         목적지 없이 첫 화면으로 보냅니다(없는 검색 결과로 보내지 않음). */
       if (p.status === 'active') {
+        var searchDest = dest && (!p.cityIds || C.cityIdOf(p, dest)) ? dest : '';
         var search = document.createElement('a');
         search.className = 'btn sm';
-        search.href = C.partnerLink(p, dest, state.lang) || p.home;
+        search.href = C.partnerLink(p, searchDest, state.lang) || p.home;
         search.rel = 'sponsored noopener';
-        search.textContent = dest ? T('partner.search', { q: dest }) : T('partner.searchNone');
+        search.textContent = searchDest
+          ? T(stay ? 'partner.staySearch' : 'partner.search', { q: searchDest })
+          : T(stay ? 'partner.staySearchNone' : 'partner.searchNone');
         row.appendChild(search);
       }
 
