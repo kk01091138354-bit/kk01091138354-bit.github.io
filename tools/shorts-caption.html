@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 자막 만들기 — 대본을 SRT·VTT로, 해시태그까지</title>
+<meta name="description" content="유튜브 쇼츠·릴스 대본을 붙여 넣으면 읽는 속도에 맞춰 자막을 끊어 SRT·VTT 파일로 만들어 줍니다. 자막 파일에서 대본만 뽑거나 제목으로 해시태그 초안도 만들 수 있습니다. 입력한 내용은 서버로 전송되지 않고 브라우저에서만 처리합니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://kk01091138354-bit.github.io/tools/shorts-caption.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="클매 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쇼츠 자막 만들기 — 대본을 SRT·VTT로, 해시태그까지">
+<meta property="og:description" content="대본을 붙여 넣으면 읽는 속도에 맞춰 자막을 끊어 SRT·VTT 파일로. 자막에서 대본 뽑기·해시태그 초안까지, 로그인 없이 브라우저에서만.">
+<meta property="og:url" content="https://kk01091138354-bit.github.io/tools/shorts-caption.html">
+<meta property="og:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쇼츠 자막 만들기 — 대본을 SRT·VTT 자막과 해시태그로 바꾸는 무료 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쇼츠 자막 만들기 — 대본을 SRT·VTT로, 해시태그까지">
+<meta name="twitter:description" content="대본에서 SRT·VTT 자막을 만들고, 자막에서 대본을 뽑고, 해시태그 초안까지. 입력값은 서버로 가지 않습니다.">
+<meta name="twitter:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta name="twitter:image:alt" content="쇼츠 자막 만들기 — 대본을 SRT·VTT 자막과 해시태그로 바꾸는 무료 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8973F'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8' stroke='%231A1206' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/captions.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://kk01091138354-bit.github.io/tools/shorts-caption.html#app",
+  "name": "쇼츠 자막 만들기 — 대본을 SRT·VTT로, 해시태그까지",
+  "url": "https://kk01091138354-bit.github.io/tools/shorts-caption.html",
+  "description": "유튜브 쇼츠·릴스 대본을 읽는 속도에 맞춰 SRT·VTT 자막 파일로 만들고, 자막에서 대본만 뽑거나 제목으로 해시태그 초안을 만드는 무료 웹도구. 입력한 내용은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "웹 브라우저 (설치 없음)",
+  "browserRequirements": "JavaScript 필요",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kk01091138354-bit.github.io/#organization",
+    "name": "클매 스튜디오",
+    "url": "https://kk01091138354-bit.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="클매 스튜디오 홈">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="b-txt"><span>클매 스튜디오</span><small>Keulmae Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#studio">스튜디오</a>
+      <a href="../index.html#tools" aria-current="page">무료 도구</a>
+      <a href="../agency.html">홈페이지 제작</a>
+      <a href="../index.html#store">상품·채널</a>
+      <a class="nav-cta" href="../agency.html#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-top:clamp(34px,5vw,54px)">
+    <div class="wrap">
+      <p class="kicker">무료 도구 · 쇼츠 자막</p>
+      <h1 style="font-size:clamp(1.9rem,4.2vw,2.7rem)">쇼츠 자막 만들기<br>대본을 SRT·VTT 자막으로, 해시태그까지</h1>
+      <p class="lead" style="max-width:48em;margin-top:16px">
+        쇼츠·릴스에 자막을 넣으려면 대개 영상을 편집할 때마다 손으로 시간을 맞춥니다.
+        대본을 붙여 넣고 <strong>읽는 속도</strong>를 고르면, 자막을 읽기 좋은 길이로 끊어 <strong>SRT·VTT 자막 파일</strong>을 만들어 줍니다.
+        이미 있는 자막 파일에서 <strong>대본만 뽑거나</strong> 다른 형식으로 바꾸고, 제목으로 <strong>해시태그 초안</strong>도 만들 수 있습니다.
+        <strong>입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tool-grid">
+
+        <form id="cap-form" novalidate>
+          <fieldset>
+            <legend>1 · 무엇을 할까요</legend>
+            <div class="mode-tabs" role="radiogroup" aria-label="변환 방식">
+              <label class="mode-tab" for="mode-script">
+                <input type="radio" id="mode-script" name="cap-mode" value="script" checked>
+                <span class="mode-card"><b>대본 → 자막</b><small>SRT · VTT 파일 만들기</small></span>
+              </label>
+              <label class="mode-tab" for="mode-convert">
+                <input type="radio" id="mode-convert" name="cap-mode" value="convert">
+                <span class="mode-card"><b>자막 → 대본</b><small>SRT ↔ VTT 변환</small></span>
+              </label>
+              <label class="mode-tab" for="mode-tags">
+                <input type="radio" id="mode-tags" name="cap-mode" value="tags">
+                <span class="mode-card"><b>해시태그</b><small>제목·키워드로 초안</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · 입력</legend>
+            <div class="field">
+              <label for="cap-input" id="cap-input-label">대본·문장 (줄바꿈은 자막 경계)</label>
+              <textarea id="cap-input" class="cap-textarea" spellcheck="false" placeholder="대본을 붙여 넣으세요. 줄바꿈마다 자막이 나뉘고, 긴 문장은 읽는 속도에 맞춰 잘립니다."></textarea>
+              <div class="cap-example-row">
+                <span class="tiny muted">예시를 넣으면 결과를 바로 볼 수 있습니다.</span>
+                <button class="btn sm ghost" type="button" id="cap-example">예시 넣어 보기</button>
+              </div>
+            </div>
+            <p class="cap-msg" id="cap-msg" role="alert" hidden></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · 설정</legend>
+
+            <div id="opt-script">
+              <div class="cap-tools">
+                <div class="field">
+                  <label for="max-chars">자막 한 줄 최대 글자 수</label>
+                  <input type="number" id="max-chars" min="8" max="40" step="1" value="20" inputmode="numeric">
+                  <span class="hint">기본 20자. 쇼츠는 15~20자면 한 줄에 읽기 편합니다.</span>
+                </div>
+                <div class="field">
+                  <label for="sub-format">저장 형식</label>
+                  <select id="sub-format">
+                    <option value="srt" selected>SRT (.srt — 편집 프로그램 대부분)</option>
+                    <option value="vtt">VTT (.vtt — 웹·YouTube)</option>
+                  </select>
+                  <span class="hint">SRT는 쉼표, VTT는 마침표로 밀리초를 씁니다.</span>
+                </div>
+              </div>
+              <div class="field" style="margin-top:14px">
+                <label for="cps">읽는 속도</label>
+                <div class="slider-row">
+                  <span class="tiny muted">느리게</span>
+                  <input type="range" id="cps" min="2" max="10" step="0.5" value="5">
+                  <output id="cps-val" for="cps">5자/초</output>
+                </div>
+                <span class="hint">1초에 몇 글자(공백 제외)를 읽는지 봅니다. 짧게 지나가야 하면 6~7로 올리세요. 자막 하나는 최소 0.7초·최대 6초로 맞춥니다.</span>
+              </div>
+            </div>
+
+            <div id="opt-convert" hidden>
+              <div class="field">
+                <label for="conv-format">바꿀 결과</label>
+                <select id="conv-format">
+                  <option value="text" selected>대본만 뽑기 — 번호·타임코드를 지운 글 (.txt)</option>
+                  <option value="vtt">VTT로 변환 (.vtt)</option>
+                  <option value="srt">SRT로 변환 (.srt)</option>
+                </select>
+                <span class="hint">SRT든 VTT든 붙여 넣으면 형식을 알아서 읽고, 고른 결과로 다시 씁니다.</span>
+              </div>
+            </div>
+
+            <div id="opt-tags" hidden>
+              <div class="field">
+                <label for="tag-keywords">추가 해시태그 (선택)</label>
+                <input type="text" id="tag-keywords" placeholder="예: 연말정산, 중도입사, 카드공제" autocomplete="off">
+                <span class="hint">쉼표나 줄바꿈으로 구분합니다. 제목에서 뽑은 낱말과 함께 # 없이 정리합니다.</span>
+              </div>
+              <div class="cap-tools">
+                <div class="field">
+                  <label for="tag-count">최대 개수</label>
+                  <select id="tag-count">
+                    <option value="5">5개</option>
+                    <option value="10" selected>10개</option>
+                    <option value="15">15개</option>
+                    <option value="20">20개</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <span class="check-row">
+                    <input type="checkbox" id="tag-base" checked>
+                    <label for="tag-base">기본 태그 포함 (#쇼츠 #Shorts #유튜브쇼츠)</label>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-top:16px">
+              <button class="btn" type="button" id="run">자막 만들기</button>
+              <button class="btn ghost" type="button" id="cap-clear">지우기</button>
+              <span class="tiny muted">내용을 고치면 결과도 다시 계산됩니다</span>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <h2>결과</h2>
+
+          <div class="big">
+            <span class="lbl" id="stat1-label">자막 수</span>
+            <span class="val" id="stat1-val">—</span>
+          </div>
+          <div class="big">
+            <span class="lbl" id="stat2-label">총 길이</span>
+            <span class="val" id="stat2-val">—</span>
+          </div>
+
+          <label class="sr-only" for="cap-output">결과 자막·텍스트</label>
+          <textarea id="cap-output" class="cap-output" readonly spellcheck="false" aria-label="결과 자막·텍스트" placeholder="대본을 붙여 넣고 ‘자막 만들기’를 누르면 여기에 SRT·VTT 결과가 나옵니다."></textarea>
+          <p class="cap-out-name" id="cap-out-name">아직 만든 결과가 없습니다.</p>
+
+          <div class="cap-actions">
+            <button class="btn sm" type="button" id="copy" disabled>결과 복사</button>
+            <button class="btn sm ghost" type="button" id="download" disabled>파일 내려받기</button>
+          </div>
+
+          <div class="cta-result" data-cta="result">
+            <span class="cr-kicker">이 자막 다음에</span>
+            <h3>자막 싱크와 다국어 캡션까지 맡기고 싶다면</h3>
+            <p>SRT 초안을 만들었다면, 다음은 영상에 맞춘 자막 타이밍과 다국어 자막입니다.
+            쇼츠 재편집부터 자막 싱크·캡션 편집까지 크몽에서 의뢰할 수 있습니다.</p>
+            <div class="cr-foot">
+              <a class="btn sm" href="https://kmong.com/gig/919788?utm_source=keulmae_tools&amp;utm_medium=result_cta&amp;utm_campaign=shorts_caption_kmong_subtitles" rel="noopener">크몽에서 보기 ↗</a>
+              <span class="cr-price">39,000원~ · 크몽</span>
+            </div>
+            <p class="cr-note">이 도구는 계속 무료입니다. 링크에 붙은 표시는 유입 경로만 알려 주며, 입력한 내용과는 무관합니다.</p>
+          </div>
+
+          <p class="tiny muted" id="status" role="status" aria-live="polite" style="margin:12px 0 0">입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="why" aria-labelledby="why-h" style="margin-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">왜 여기서 쓰나</p>
+        <h2 id="why-h">대본을 올리지 않고 <span class="nowrap">브라우저 안에서만</span> 자막으로</h2>
+        <p>
+          자막을 만드는 무료 사이트는 많습니다. 그런 곳은 대개 대본을 서버로 올려 처리하고, 일부는 가입을 요구합니다.
+          이 도구가 실제로 다른 점은 아래 네 가지뿐입니다. 그 이상은 주장하지 않습니다.
+        </p>
+      </div>
+      <div class="trust">
+        <div class="trust-head">
+          <h3>이 도구의 실제 동작</h3>
+          <span>2026.12.17 기준 · 화면과 소스에서 직접 확인할 수 있는 것</span>
+        </div>
+        <ul>
+          <li><b>대본이 서버로 가지 않음</b><span>입력한 대본·자막·제목은 브라우저 메모리에서만 처리합니다. 업로드 요청·외부 분석·광고 스크립트가 하나도 없습니다.</span></li>
+          <li><b>회원가입·로그인 없음</b><span>이름·전화번호·이메일을 받지 않습니다. 주소만 열면 바로 만들 수 있습니다.</span></li>
+          <li><b>SRT·VTT 왕복 변환</b><span>대본→자막, 자막→대본, SRT↔VTT 변환을 한 화면에서 합니다. 타임코드는 표준 형식(HH:MM:SS,mmm · HH:MM:SS.mmm)으로 씁니다.</span></li>
+          <li><b>시간 배분을 화면에 공개</b><span>자막 길이(공백 제외 글자 수) ÷ 읽는 속도로 시간을 정하고 최소 0.7초·최대 6초를 지킵니다. 결과의 자막 수·총 길이를 바로 확인합니다.</span></li>
+        </ul>
+        <p class="more">
+          함께 쓰는 무료 도구 — <a href="tax-check.html">연말정산 계산기</a> ·
+          <a href="resume-check.html">자소서 점검기</a> ·
+          <a href="trip-planner.html">여행 플래너</a> ·
+          <a href="invoice-maker.html">견적서</a> ·
+          <a href="payout-calc.html">정산 계산기</a> ·
+          <a href="image-resize.html">이미지 규격 변환기</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">타이밍 규칙</p>
+        <h2>자막 시간은 이렇게 정합니다</h2>
+        <p>아래 값은 이 도구가 쓰는 기본값입니다. 계산 과정을 숨기지 않고 그대로 적어 둡니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>쇼츠 자막 타이밍 기본값 (2026-12-17)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">기본값</th><th scope="col">설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>한 줄 최대 글자 수</td><td>20자</td><td>8~40자까지 바꿀 수 있습니다. 넘으면 문장부호·쉼표·어절 경계에서 나눕니다.</td></tr>
+            <tr><td>읽는 속도</td><td>5자/초</td><td>1초에 읽는 글자 수(공백 제외). 2~10자/초로 조절합니다.</td></tr>
+            <tr><td>최소 표시 시간</td><td>0.7초</td><td>짧은 자막이 너무 빨리 지나가지 않게 합니다.</td></tr>
+            <tr><td>최대 표시 시간</td><td>6초</td><td>긴 자막이 화면에 오래 머물지 않게 합니다.</td></tr>
+            <tr><td>SRT 시간 표기</td><td>00:00:01,200 --&gt; 00:00:03,400</td><td>쉼표 + 밀리초 3자리. 번호가 붙습니다.</td></tr>
+            <tr><td>VTT 시간 표기</td><td>00:00:01.200 --&gt; 00:00:03.400</td><td>WEBVTT 머리말 + 마침표. 번호는 붙이지 않습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:22px">
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">대본 → SRT 예시</h3>
+          <div class="cap-sample">1
+00:00:00,000 --&gt; 00:00:01,200
+안녕하세요.
+
+2
+00:00:01,200 --&gt; 00:00:04,200
+오늘은 카드값 이야기입니다.</div>
+          <p class="tiny muted" style="margin:10px 0 0">줄바꿈이 자막 경계입니다. 한 줄이 길면 읽는 속도에 맞춰 자동으로 나뉩니다.</p>
+        </div>
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">알아 두면 좋은 것</h3>
+          <ul class="facts">
+            <li><b>유튜브 자막 업로드</b> — 만든 .srt·.vtt 파일은 YouTube Studio의 자막 메뉴에서 업로드할 수 있습니다.</li>
+            <li><b>긴 영상은 나눠서</b> — 5만 자까지 한 번에 처리합니다. 그보다 길면 나눠서 넣어 주세요.</li>
+            <li><b>숫자 마침표는 문장 끝이 아님</b> — &lsquo;3.3%&rsquo;처럼 마침표 뒤에 숫자가 바로 오면 문장을 나누지 않습니다.</li>
+            <li><b>해시태그는 초안</b> — 조사(은·는·이·가)를 떼어 내고 공백을 지웁니다. 결과를 보고 다듬어 쓰세요.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">자주 묻는 것</h3>
+          <details>
+            <summary>자막 파일은 어떻게 쓰나요?</summary>
+            <div class="body">
+              <p>결과를 .srt 또는 .vtt로 내려받은 뒤, 영상 편집 프로그램(캡컷·프리미어·다빈치 등)의 자막 가져오기나 YouTube Studio의 자막 업로드에 쓰면 됩니다. 자막의 시간은 왼쪽 위(00:00)부터 차례대로 배분됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>읽는 속도는 얼마가 좋나요?</summary>
+            <div class="body">
+              <p>기본값은 5자/초입니다. 쇼츠·릴스는 4~6자/초가 읽기 편하고, 6자/초를 넘기면 금방 지나갑니다. 결과가 너무 빠르면 읽는 속도를 낮추거나 한 줄 글자 수를 줄여 보세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>SRT와 VTT는 무엇이 다른가요?</summary>
+            <div class="body">
+              <p>둘 다 시작·끝 시간과 글을 담는 자막 형식입니다. SRT는 번호가 있고 시간에 쉼표(00:00:01,200)를, VTT는 첫 줄에 WEBVTT를 쓰고 시간에 마침표(00:00:01.200)를 씁니다. 어느 쪽이든 붙여 넣어 다른 쪽으로 바꿀 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 대본이 저장되나요?</summary>
+            <div class="body">
+              <p>아니요. 대본·자막·제목을 어디에도 보내거나 저장하지 않습니다. 브라우저 안에서만 계산하고, 페이지를 닫으면 끝납니다.</p>
+            </div>
+          </details>
+        </div>
+        <div class="card">
+          <span class="num">다음 단계</span>
+          <h3>자막이 준비됐으면, 썸네일과 정산까지</h3>
+          <p>쇼츠는 첫 장면이 먼저 눈에 띄어야 합니다. 썸네일 규격을 맞추고, 판매까지 한다면 판매처별 실수령액도 함께 확인해 보세요.</p>
+          <div class="toolbar">
+            <a class="btn sm ghost" href="image-resize.html">이미지 규격 변환기</a>
+            <a class="btn sm ghost" href="payout-calc.html">정산 계산기</a>
+            <a class="btn sm ghost" href="../index.html#tools">무료 도구 7종 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="col">
+      <strong>클매 스튜디오</strong>
+      <p style="margin:0">업무 자동화 · 홈페이지 제작 · AI 실전 콘텐츠 · 디지털 에셋.</p>
+      <nav aria-label="바닥 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="shorts-caption.html">쇼츠 자막 만들기</a>
+        <a href="image-resize.html">이미지 규격 변환기</a>
+        <a href="payout-calc.html">정산 계산기</a>
+        <a href="tax-check.html">연말정산 계산기</a>
+        <a href="resume-check.html">자소서 점검기</a>
+        <a href="trip-planner.html">여행 플래너</a>
+        <a href="../agency.html">홈페이지 제작</a>
+      </nav>
+    </div>
+    <div class="col">
+      <strong>연결</strong>
+      <p style="margin:0"><a href="mailto:kk01091138354@gmail.com">kk01091138354@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer">
+      <p>© <span data-year>2026</span> 클매 스튜디오 · 대한민국 (개인 스튜디오)</p>
+      <p>자막 시간은 읽는 속도와 글자 수로 계산한 참고값입니다. 입력한 내용은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/captions.js"></script>
+<script src="../assets/captions-ui.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
