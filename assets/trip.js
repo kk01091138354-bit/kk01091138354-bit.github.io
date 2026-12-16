@@ -686,7 +686,7 @@
     {
       id: 'tripcom', name: 'Trip.com', kind: 'stay', status: 'active',
       affiliateId: '11726226', param: 'Allianceid',
-      extraParams: [['SID', '338403836'], ['trip_sub1', 'travel_planner'], ['trip_sub3', 'D22217610']],
+      extraParams: [['SID', '338403836'], ['trip_sub1', 'trip-planner']],
       home: 'https://www.trip.com/',
       search: 'https://www.trip.com/hotels/list?city={city}',
       searchFallback: 'https://www.trip.com/hotels',

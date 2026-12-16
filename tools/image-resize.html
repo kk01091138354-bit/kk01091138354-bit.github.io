@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 규격 변환기 — 인스타·유튜브·쇼츠 크기로 자르고 줄이기</title>
+<meta name="description" content="사진 한 장을 인스타 1:1·4:5, 스토리·릴스·쇼츠 9:16, 유튜브 썸네일 16:9 규격으로 자르고 줄여 JPG·PNG·WebP로 저장합니다. 사진은 서버로 보내지 않고 브라우저에서만 처리합니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://kk01091138354-bit.github.io/tools/image-resize.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="클매 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이미지 규격 변환기 — 인스타·유튜브·쇼츠 크기로 자르고 줄이기">
+<meta property="og:description" content="규격을 누르면 자르고 줄여 바로 저장. 사진은 브라우저 밖으로 나가지 않습니다. 로그인·설치 없음.">
+<meta property="og:url" content="https://kk01091138354-bit.github.io/tools/image-resize.html">
+<meta property="og:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이미지 규격 변환기 — SNS·썸네일 크기로 자르고 줄이는 무료 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 규격 변환기 — SNS·썸네일 크기로 자르고 줄이기">
+<meta name="twitter:description" content="인스타 1:1·4:5, 쇼츠 9:16, 유튜브 16:9로 자르고 줄여 저장. 사진은 서버로 가지 않습니다.">
+<meta name="twitter:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta name="twitter:image:alt" content="이미지 규격 변환기 — SNS·썸네일 크기로 자르고 줄이는 무료 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8973F'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8' stroke='%231A1206' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/imgsize.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://kk01091138354-bit.github.io/tools/image-resize.html#app",
+  "name": "이미지 규격 변환기 — SNS·썸네일 크기로 자르고 줄이기",
+  "url": "https://kk01091138354-bit.github.io/tools/image-resize.html",
+  "description": "사진을 인스타그램 1:1·4:5, 스토리·릴스·쇼츠 9:16, 유튜브 썸네일 16:9 등 정해진 규격으로 자르고 줄여 JPG·PNG·WebP로 저장하는 무료 웹도구. 사진은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "웹 브라우저 (설치 없음)",
+  "browserRequirements": "JavaScript 필요",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kk01091138354-bit.github.io/#organization",
+    "name": "클매 스튜디오",
+    "url": "https://kk01091138354-bit.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="클매 스튜디오 홈">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="b-txt"><span>클매 스튜디오</span><small>Keulmae Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#studio">스튜디오</a>
+      <a href="../index.html#tools" aria-current="page">무료 도구</a>
+      <a href="../agency.html">홈페이지 제작</a>
+      <a href="../index.html#store">상품·채널</a>
+      <a class="nav-cta" href="../agency.html#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-top:clamp(34px,5vw,54px)">
+    <div class="wrap">
+      <p class="kicker">무료 도구 · 사진 한 장</p>
+      <h1 style="font-size:clamp(1.9rem,4.2vw,2.7rem)">이미지 규격 변환기<br>규격만 누르면 자르고 줄여 저장</h1>
+      <p class="lead" style="max-width:48em;margin-top:16px">
+        인스타그램에 세로 사진을 그냥 올리면 위아래가 잘리고, 유튜브 썸네일은 16:9가 아니면 검은 여백이 붙습니다.
+        서비스마다 정해 둔 <strong>비율과 픽셀 크기</strong>가 있어서, 그 규격에 맞춰 잘라 주면 잘림과 여백을 피할 수 있습니다.
+        아래에서 사진을 고르고 규격을 누르면 <strong>자르는 위치를 눈으로 보면서</strong> 크기·용량을 확인하고 저장합니다.
+        <strong>사진은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tool-grid">
+
+        <form id="img-form" novalidate>
+          <fieldset>
+            <legend>1 · 사진 고르기</legend>
+            <div class="dropzone" id="drop">
+              <input type="file" id="img-file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" aria-label="변환할 사진 파일" hidden>
+              <button class="btn" type="button" id="img-pick">사진 고르기</button>
+              <p class="drop-hint" id="drop-hint">여기로 사진을 끌어다 놓아도 됩니다.<br>JPG · PNG · WebP · GIF · 최대 30MB · 한 장씩</p>
+              <div class="src-info" id="src-info" hidden>
+                <p class="src-name" id="src-name">—</p>
+                <p class="src-meta"><span id="src-dims">—</span> · <span id="src-size">—</span></p>
+                <button class="btn ghost sm" type="button" id="img-clear">다른 사진</button>
+              </div>
+            </div>
+            <p class="msg" id="file-msg" role="alert" hidden></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · 어떤 규격으로</legend>
+            <div class="presets" id="presets" role="radiogroup" aria-label="출력 규격"></div>
+            <div class="custom-box" id="custom-box" hidden>
+              <div class="two">
+                <div class="field">
+                  <label for="custom-w">가로 (px)</label>
+                  <input type="text" id="custom-w" inputmode="numeric" value="1080" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="custom-h">세로 (px)</label>
+                  <input type="text" id="custom-h" inputmode="numeric" value="1080" autocomplete="off">
+                </div>
+              </div>
+            </div>
+            <p class="hint" id="preset-hint">1:1 · 1080×1080px · 정사각 피드 사진</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · 자르는 위치</legend>
+            <div class="mode-row" role="group" aria-label="맞추는 방법">
+              <label for="mode-cover">
+                <input type="radio" id="mode-cover" name="fit-mode" value="cover" checked>
+                채우기 (넘치는 부분 자르기)
+              </label>
+              <label for="mode-contain">
+                <input type="radio" id="mode-contain" name="fit-mode" value="contain">
+                맞추기 (여백 두기)
+              </label>
+            </div>
+            <div class="slider-row">
+              <label for="zoom">확대</label>
+              <input type="range" id="zoom" min="100" max="400" step="5" value="100">
+              <output id="zoom-val" for="zoom">100%</output>
+            </div>
+            <div class="slider-row">
+              <label for="pan-x">좌우</label>
+              <input type="range" id="pan-x" min="-100" max="100" step="1" value="0">
+              <output id="pan-x-val" for="pan-x">가운데</output>
+            </div>
+            <div class="slider-row">
+              <label for="pan-y">위아래</label>
+              <input type="range" id="pan-y" min="-100" max="100" step="1" value="0">
+              <output id="pan-y-val" for="pan-y">가운데</output>
+            </div>
+            <p class="hint">얼굴이 잘리면 확대를 낮추고 좌우·위아래로 옮겨 보세요. 미리보기는 저장될 결과와 같은 비율입니다.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>4 · 저장 형식</legend>
+            <div class="field">
+              <label for="format">파일 형식</label>
+              <select id="format">
+                <option value="jpeg" selected>JPEG — 사진에 가장 작고 호환성이 좋습니다</option>
+                <option value="webp">WebP — 같은 화질에서 더 작습니다</option>
+                <option value="png">PNG — 무손실, 글자·로고에 맞습니다</option>
+              </select>
+            </div>
+            <div class="field" id="quality-wrap">
+              <label for="quality">화질</label>
+              <div class="slider-row" style="grid-template-columns:minmax(0,1fr) 58px">
+                <input type="range" id="quality" min="50" max="100" step="1" value="90">
+                <output id="quality-val" for="quality">90%</output>
+              </div>
+              <span class="hint">90%면 눈으로 구분하기 어렵고 용량은 절반 가까이 줄어듭니다. PNG는 화질 설정이 없습니다.</span>
+            </div>
+            <div class="toolbar">
+              <button class="btn ghost" type="button" id="reset">자르는 위치 되돌리기</button>
+              <span class="tiny muted">설정을 바꾸면 결과가 바로 다시 계산됩니다</span>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <h2>결과</h2>
+
+          <div class="preview-wrap">
+            <canvas id="preview" width="320" height="320" role="img" aria-label="자른 결과 미리보기"></canvas>
+            <p class="preview-empty" id="preview-empty">사진을 고르면 여기에 결과가 보입니다.</p>
+          </div>
+
+          <div class="big" style="margin-top:14px">
+            <span class="lbl">출력 크기</span>
+            <span class="val" id="out-dims">—</span>
+          </div>
+          <div class="big">
+            <span class="lbl">파일 용량</span>
+            <span class="val" id="out-size">—</span>
+          </div>
+          <p class="tiny muted" id="out-note" style="margin:6px 0 0">사진을 고르면 결과가 나옵니다.</p>
+          <p class="tiny muted" id="out-name" style="margin:8px 0 0"></p>
+
+          <button class="btn save-btn" type="button" id="download" disabled>이 크기로 저장</button>
+
+          <div class="cta-result" data-cta="result">
+            <span class="cr-kicker">이 변환 다음에</span>
+            <h3>썸네일은 규격보다 ‘한눈에 읽히는 글자’가 먼저입니다</h3>
+            <p>사진을 규격에 맞췄다면, 다음은 제목이 3초 안에 읽히게 만드는 일입니다.
+            채널 톤에 맞춘 유튜브 썸네일 한 장을 직접 만들어 드립니다.</p>
+            <div class="cr-foot">
+              <a class="btn sm" href="https://kmong.com/gig/909864?utm_source=keulmae_tools&amp;utm_medium=result_cta&amp;utm_campaign=image_resize_kmong_thumbnail" rel="noopener">크몽에서 보기 ↗</a>
+              <span class="cr-price">20,000원~ · 크몽</span>
+            </div>
+            <p class="cr-note">이 도구는 계속 무료입니다. 링크에 붙은 표시는 유입 경로만 알려 주며, 고른 사진과는 무관합니다.</p>
+          </div>
+
+          <p class="tiny muted" id="status" role="status" aria-live="polite" style="margin:12px 0 0">사진은 이 브라우저 밖으로 나가지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="why" aria-labelledby="why-h" style="margin-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">왜 여기서 쓰나</p>
+        <h2 id="why-h">사진을 올리지 않고 <span class="nowrap">브라우저 안에서만</span> 바꿉니다</h2>
+        <p>
+          사진 크기를 바꾸는 무료 사이트는 많습니다. 그런 곳은 대개 사진을 서버로 올려 처리하고, 일부는 결과를 다시 내려받게 합니다.
+          이 도구가 실제로 다른 점은 아래 네 가지뿐입니다. 그 이상은 주장하지 않습니다.
+        </p>
+      </div>
+      <div class="trust">
+        <div class="trust-head">
+          <h3>이 도구의 실제 동작</h3>
+          <span>2026.12.16 기준 · 화면과 소스에서 직접 확인할 수 있는 것</span>
+        </div>
+        <ul>
+          <li><b>사진이 서버로 가지 않음</b><span>고른 파일은 브라우저 메모리에서만 열립니다. 업로드 요청·외부 분석·광고 스크립트가 하나도 없습니다.</span></li>
+          <li><b>회원가입·로그인 없음</b><span>이름·전화번호·이메일을 받지 않습니다. 주소만 열면 바로 변환됩니다.</span></li>
+          <li><b>촬영 위치·기기 정보가 빠짐</b><span>사진을 다시 그려 저장하므로 원본에 붙어 있던 촬영 위치(GPS)·기기 정보(EXIF)가 결과 파일에 남지 않습니다.</span></li>
+          <li><b>용량까지 미리 확인</b><span>형식과 화질을 바꾸면 실제로 인코딩한 결과 용량을 보여 줍니다. 서비스별 권장 용량과 비교해 바로 고칠 수 있습니다.</span></li>
+        </ul>
+        <p class="more">
+          함께 쓰는 무료 도구 — <a href="payout-calc.html">정산 계산기</a> ·
+          <a href="invoice-maker.html">견적서 만들기</a> ·
+          <a href="tax-check.html">연말정산 계산기</a> ·
+          <a href="resume-check.html">자소서 점검기</a> ·
+          <a href="trip-planner.html">여행 플래너</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">규격 표</p>
+        <h2>서비스가 공개한 권장 크기</h2>
+        <p>아래 값은 각 서비스의 공개 도움말에서 확인한 권장 크기입니다. 비율만 같게 맞추는 것보다, 그 크기로 저장하는 편이 잘림·여백 문제를 줄입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>규격과 근거 (2026-12-16 확인). 서비스 정책은 바뀔 수 있으니 게시 전에 한 번 더 확인하세요.</caption>
+          <thead>
+            <tr><th scope="col">쓰는 곳</th><th scope="col">비율</th><th scope="col">권장 크기</th><th scope="col">권장 용량</th><th scope="col">근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>인스타그램 피드</td><td>1:1</td><td>1080 × 1080</td><td>8MB 이하</td><td><a href="https://help.instagram.com/1631821640426723" rel="noopener">Instagram 도움말 ↗</a></td></tr>
+            <tr><td>인스타그램 세로</td><td>4:5</td><td>1080 × 1350</td><td>8MB 이하</td><td><a href="https://help.instagram.com/1631821640426723" rel="noopener">Instagram 도움말 ↗</a></td></tr>
+            <tr><td>스토리·릴스·쇼츠</td><td>9:16</td><td>1080 × 1920</td><td>8MB 이하</td><td><a href="https://support.google.com/youtube/answer/9528076" rel="noopener">YouTube 도움말 ↗</a></td></tr>
+            <tr><td>유튜브 썸네일</td><td>16:9</td><td>1280 × 720</td><td>2MB 이하</td><td><a href="https://support.google.com/youtube/answer/72431" rel="noopener">YouTube 도움말 ↗</a></td></tr>
+            <tr><td>X(트위터) 이미지</td><td>16:9</td><td>1600 × 900</td><td>5MB 이하</td><td><a href="https://help.x.com/en/using-x/posting-gifs-and-photos" rel="noopener">X 도움말 ↗</a></td></tr>
+            <tr><td>페이스북 링크 미리보기</td><td>1.91:1</td><td>1200 × 628</td><td>8MB 이하</td><td><a href="https://developers.facebook.com/docs/sharing/webmasters/images" rel="noopener">Meta 문서 ↗</a></td></tr>
+            <tr><td>블로그 대표 이미지</td><td>16:9</td><td>1200 × 675</td><td>10MB 이하</td><td><a href="https://developers.google.com/search/docs/appearance/structured-data/article" rel="noopener">Google 문서 ↗</a></td></tr>
+            <tr><td>프로필·아바타</td><td>1:1</td><td>640 × 640</td><td>5MB 이하</td><td><a href="https://help.instagram.com/1631821640426723" rel="noopener">Instagram 도움말 ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">알아 두면 좋은 것</h3>
+          <ul class="facts">
+            <li><b>줄인 사진은 되돌릴 수 없습니다.</b> 원본은 그대로 두고, 결과를 새 파일로 저장합니다.</li>
+            <li><b>한 번에 한 장씩</b> 처리합니다. 여러 장은 같은 설정으로 한 장씩 반복하면 됩니다.</li>
+            <li><b>아이폰 HEIC 사진</b>은 브라우저가 열지 못하는 경우가 있습니다. 사진 앱에서 JPG로 내보낸 뒤 쓰세요.</li>
+            <li><b>글자가 많은 이미지</b>는 PNG가 낫고, 사진은 JPEG·WebP가 훨씬 작습니다.</li>
+          </ul>
+        </div>
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">저장한 파일 이름</h3>
+          <ul class="facts">
+            <li>원본 이름 뒤에 <b>가로×세로</b>를 붙입니다. 예: <code>제주-바다.jpg</code> → <code>제주-바다_1080x1350.jpg</code></li>
+            <li>같은 규격으로 여러 장을 만들면 이름이 겹치지 않게 크기가 함께 남습니다.</li>
+            <li>결과 파일에는 <b>촬영 위치·기기 정보가 남지 않습니다</b>(다시 그려 저장하기 때문입니다).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <details>
+          <summary>화질은 얼마나 떨어지나요?</summary>
+          <div class="body">
+            <p>줄이는 배율이 클수록, 화질 값을 낮출수록 손실이 커집니다. 1080px 폭으로 줄이는 경우 화질 90%면 화면에서 구분하기 어렵고, 60% 아래로 내리면 하늘·피부처럼 부드러운 부분에 블록이 보이기 시작합니다. SNS는 게시할 때 다시 압축하므로, 원본에서 한 번만 줄이는 편이 좋습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>왜 업로드형 변환 사이트를 쓰지 않나요?</summary>
+          <div class="body">
+            <p>사진에는 촬영 위치·기기 정보가 붙어 있는 경우가 많고, 얼굴·집 안 사진은 올리는 순간 통제를 잃습니다. 이 도구는 파일을 읽고 그리는 일을 모두 브라우저가 하므로, 인터넷을 끊어도 변환이 됩니다(페이지를 이미 열어 둔 경우).</p>
+          </div>
+        </details>
+        <details>
+          <summary>여러 장을 한 번에 바꿀 수 있나요?</summary>
+          <div class="body">
+            <p>지금은 한 장씩입니다. 같은 규격·같은 화질로 여러 장을 바꾸는 일이 잦다면 알려 주세요. 브라우저에서 여러 장을 차례로 처리하는 방식으로 넓힐 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card">
+          <span class="num">함께 쓰기</span>
+          <h3>사진을 팔 거라면 정산부터</h3>
+          <p>같은 사진 한 장을 크몽·리틀리·itch.io에 올려도 수수료와 정산일이 다릅니다. 판매가를 넣으면 8개 판매처의 실수령을 비교해 줍니다.</p>
+          <div class="toolbar">
+            <a class="btn sm" href="payout-calc.html">정산 계산기 열기</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="num">다음 단계</span>
+          <h3>규격이 맞았으면, 다음은 문장</h3>
+          <p>썸네일·소개 사진이 준비됐다면 남은 것은 설명 문장입니다. 여행·제작 기록을 한 화면에 정리하는 무료 도구도 있습니다.</p>
+          <div class="toolbar">
+            <a class="btn sm ghost" href="../index.html#tools">무료 도구 6종 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="col">
+      <strong>클매 스튜디오</strong>
+      <p style="margin:0">업무 자동화 · 홈페이지 제작 · AI 실전 콘텐츠 · 디지털 에셋.</p>
+      <nav aria-label="바닥 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="image-resize.html">이미지 규격 변환기</a>
+        <a href="payout-calc.html">정산 계산기</a>
+        <a href="tax-check.html">연말정산 계산기</a>
+        <a href="resume-check.html">자소서 점검기</a>
+        <a href="trip-planner.html">여행 플래너</a>
+        <a href="../agency.html">홈페이지 제작</a>
+      </nav>
+    </div>
+    <div class="col">
+      <strong>연결</strong>
+      <p style="margin:0"><a href="mailto:kk01091138354@gmail.com">kk01091138354@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer">
+      <p>© <span data-year>2026</span> 클매 스튜디오 · 대한민국 (개인 스튜디오)</p>
+      <p>규격·권장 용량은 2026-12-16에 각 서비스 공개 도움말에서 확인한 값이며 이후 바뀔 수 있습니다. 사진은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/imgsize.js"></script>
+<script src="../assets/imgsize-ui.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
