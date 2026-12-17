@@ -90,7 +90,8 @@
   font-size: 12.5px;
   line-height: 1.6;
   letter-spacing: 0;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   overflow: auto;
 }
 .sp-output:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
