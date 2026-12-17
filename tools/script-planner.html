@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간</title>
+<meta name="description" content="영상 주제와 길이를 넣으면 후크·도입·문제·해결·요약 타임라인과 목표 글자 수로 유튜브 대본 기획서를 만들고, 쓴 대본의 글자수와 예상 읽기 시간을 계산합니다. 입력한 내용은 서버로 전송되지 않고 브라우저에서만 처리합니다.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://kk01091138354-bit.github.io/tools/script-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="클매 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간">
+<meta property="og:description" content="주제·길이·포인트를 넣으면 대본 타임라인과 목표 글자 수를 만들고, 쓴 대본의 글자수·예상 읽기 시간을 계산합니다. 로그인 없이 브라우저에서만.">
+<meta property="og:url" content="https://kk01091138354-bit.github.io/tools/script-planner.html">
+<meta property="og:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간 계산 무료 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간">
+<meta name="twitter:description" content="후크·도입·문제·해결·요약 타임라인과 목표 글자 수로 대본 템플릿을 만들고, 쓴 대본의 읽기 시간을 계산합니다. 입력값은 서버로 가지 않습니다.">
+<meta name="twitter:image" content="https://kk01091138354-bit.github.io/assets/og/og-default.png">
+<meta name="twitter:image:alt" content="유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간 계산 무료 도구">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8973F'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8' stroke='%231A1206' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/scriptplan.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://kk01091138354-bit.github.io/tools/script-planner.html#app",
+  "name": "유튜브 대본 기획서 만들기 — 후크·타임라인·글자수·읽기 시간",
+  "url": "https://kk01091138354-bit.github.io/tools/script-planner.html",
+  "description": "영상 주제와 길이로 후크·도입·문제·해결·요약 타임라인과 목표 글자 수를 배분해 유튜브 대본 기획서(Markdown)를 만들고, 쓴 대본의 글자수와 예상 읽기 시간을 계산하는 무료 웹도구. 입력한 내용은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "웹 브라우저 (설치 없음)",
+  "browserRequirements": "JavaScript 필요",
+  "isAccessibleForFree": true,
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://kk01091138354-bit.github.io/#organization",
+    "name": "클매 스튜디오",
+    "url": "https://kk01091138354-bit.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="클매 스튜디오 홈">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="b-txt"><span>클매 스튜디오</span><small>Keulmae Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#studio">스튜디오</a>
+      <a href="../index.html#tools" aria-current="page">무료 도구</a>
+      <a href="../agency.html">홈페이지 제작</a>
+      <a href="../index.html#store">상품·채널</a>
+      <a class="nav-cta" href="../agency.html#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-top:clamp(34px,5vw,54px)">
+    <div class="wrap">
+      <p class="kicker">무료 도구 · 유튜브 대본 기획</p>
+      <h1 style="font-size:clamp(1.9rem,4.2vw,2.7rem)">유튜브 대본 기획서 만들기<br>후크·타임라인·글자수·읽기 시간까지</h1>
+      <p class="lead" style="max-width:48em;margin-top:16px">
+        영상 주제와 길이, 핵심 포인트만 넣으면 <strong>후크 → 도입 → 문제 → 해결 → 요약</strong> 순서의 타임라인과
+        구간별 <strong>목표 글자 수</strong>를 계산해 대본 템플릿(Markdown)으로 만들어 줍니다.
+        이미 쓴 대본을 붙여 넣으면 <strong>글자 수와 예상 읽기 시간</strong>을 바로 재어 목표 길이와 비교합니다.
+        <strong>입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tool-grid">
+
+        <form id="sp-form" novalidate>
+          <fieldset>
+            <legend>1 · 영상 유형과 길이</legend>
+            <div class="field">
+              <label for="sp-type">영상 유형</label>
+              <select id="sp-type">
+                <option value="shorts" selected>쇼츠·릴스 (세로) — 기본 45초</option>
+                <option value="mid">중간 영상 (1~3분) — 기본 120초</option>
+                <option value="long">롱폼 (5~15분) — 기본 480초</option>
+              </select>
+              <span class="hint" id="sp-seconds-hint">쇼츠·릴스 (세로) 기본 45초(0:45). 10~90초.</span>
+            </div>
+            <div class="sp-tools" style="margin-top:12px">
+              <div class="field">
+                <label for="sp-seconds">영상 길이 (초)</label>
+                <div class="input-row">
+                  <input type="number" id="sp-seconds" min="10" max="3600" step="5" value="45" inputmode="numeric">
+                  <span class="unit">초</span>
+                </div>
+                <span class="hint">45초면 0:45, 8분이면 480초로 적습니다.</span>
+              </div>
+              <div class="field">
+                <label for="sp-cps">말하기 속도 (1초에 몇 글자)</label>
+                <div class="slider-row">
+                  <span class="tiny muted">느리게</span>
+                  <input type="range" id="sp-cps" min="2" max="8" step="0.1" value="5">
+                  <output id="sp-cps-val" for="sp-cps">5자/초 · 분당 300자</output>
+                </div>
+                <span class="hint">공백을 뺀 글자 수 기준입니다. 차분한 설명은 4~5, 빠른 쇼츠는 5~6이 읽기 편합니다.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · 주제와 소재</legend>
+            <div class="field">
+              <label for="sp-topic">영상 주제 (필수)</label>
+              <input type="text" id="sp-topic" maxlength="120" placeholder="예: 쇼츠 첫 3초 후크 쓰는 법" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sp-target">대상 시청자 (선택)</label>
+              <input type="text" id="sp-target" maxlength="80" placeholder="예: 유튜브 쇼츠를 시작한 초보 크리에이터" autocomplete="off">
+            </div>
+            <div class="sp-tools" style="margin-top:0">
+              <div class="field">
+                <label for="sp-hook">후크 유형</label>
+                <select id="sp-hook">
+                  <option value="number" selected>숫자형 — 핵심 숫자를 먼저 던집니다</option>
+                  <option value="question">질문형 — 시청자에게 바로 묻습니다</option>
+                  <option value="twist">반전형 — 통념을 뒤집습니다</option>
+                  <option value="empathy">공감형 — 대상 시청자의 상황을 짚습니다</option>
+                  <option value="mystery">호기심형 — 끝까지 볼 이유를 남깁니다</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sp-number">핵심 숫자 (선택)</label>
+                <input type="text" id="sp-number" maxlength="40" placeholder="예: 3초, 3.3%" autocomplete="off">
+                <span class="hint">후크와 도입에 그대로 들어갑니다.</span>
+              </div>
+            </div>
+            <div class="sp-tools-3" style="margin-top:12px">
+              <div class="field">
+                <label for="sp-point1">핵심 포인트 1 (선택)</label>
+                <input type="text" id="sp-point1" maxlength="80" placeholder="예: 첫 문장에 결과부터" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sp-point2">핵심 포인트 2 (선택)</label>
+                <input type="text" id="sp-point2" maxlength="80" placeholder="예: 숫자 하나를 크게" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sp-point3">핵심 포인트 3 (선택)</label>
+                <input type="text" id="sp-point3" maxlength="80" placeholder="예: 다음 편 예고 넣기" autocomplete="off">
+              </div>
+            </div>
+            <div class="sp-tools" style="margin-top:12px">
+              <div class="field">
+                <label for="sp-cta">마무리 CTA (선택)</label>
+                <input type="text" id="sp-cta" maxlength="60" placeholder="예: 구독과 좋아요" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sp-thumb">썸네일 문구 (선택)</label>
+                <input type="text" id="sp-thumb" maxlength="60" placeholder="예: 3초에 조회수가 갈린다" autocomplete="off">
+                <span class="hint" id="sp-thumb-hint">짧을수록 눈에 들어옵니다. 글자 수도 기획서에 함께 적습니다.</span>
+              </div>
+            </div>
+            <div class="sp-example-row">
+              <span class="tiny muted">예시를 넣으면 기획서와 타임라인을 바로 볼 수 있습니다.</span>
+              <button class="btn sm ghost" type="button" id="sp-example">예시 넣어 보기</button>
+            </div>
+            <p class="sp-msg" id="sp-msg" role="alert" hidden></p>
+            <div class="toolbar" style="margin-top:16px">
+              <button class="btn" type="button" id="sp-run">기획서 만들기</button>
+              <button class="btn ghost" type="button" id="sp-clear">지우기</button>
+              <span class="tiny muted">내용을 고치면 기획서도 다시 계산됩니다</span>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <h2>결과</h2>
+
+          <div class="big">
+            <span class="lbl" id="stat1-label">목표 글자 수</span>
+            <span class="val" id="stat1-val">—</span>
+          </div>
+          <div class="big">
+            <span class="lbl" id="stat2-label">예상 길이</span>
+            <span class="val" id="stat2-val">—</span>
+          </div>
+
+          <h3 style="margin:16px 0 4px;font-size:13px;color:var(--muted);letter-spacing:.04em">구간별 타임라인</h3>
+          <div class="sp-timeline-wrap">
+            <table class="sp-timeline" id="sp-timeline">
+              <caption class="sr-only">영상 구간별 시간과 목표 글자 수</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">시간</th><th scope="col">초</th><th scope="col">목표 글자</th></tr>
+              </thead>
+              <tbody id="sp-timeline-body">
+                <tr><td colspan="4" class="sp-empty">주제를 입력하면 여기에 시간 배분이 나옵니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <label class="sr-only" for="sp-output">기획서 결과 (Markdown)</label>
+          <textarea id="sp-output" class="sp-output" readonly spellcheck="false" aria-label="기획서 결과 (Markdown)" placeholder="주제를 입력하고 ‘기획서 만들기’를 누르면 여기에 Markdown 기획서가 나옵니다."></textarea>
+          <p class="sp-out-name" id="sp-out-name">아직 만든 기획서가 없습니다.</p>
+
+          <div class="sp-actions">
+            <button class="btn sm" type="button" id="copy" disabled>기획서 복사</button>
+            <button class="btn sm ghost" type="button" id="download" disabled>파일 내려받기</button>
+          </div>
+
+          <div class="cta-result" data-cta="result">
+            <span class="cr-kicker">이 기획서 다음에</span>
+            <h3>주제 30개를 통째로 맡기고 싶다면</h3>
+            <p>영상 하나의 뼈대를 잡았다면, 후크와 핵심 숫자가 들어간 대본 주제를
+            한 묶음으로 받아 보세요. 과학·생활·공부 주제를 10개·30개 단위로 기획해 드립니다.</p>
+            <div class="cr-foot">
+              <a class="btn sm" href="https://kmong.com/gig/909911?utm_source=keulmae_tools&amp;utm_medium=result_cta&amp;utm_campaign=script_planner_kmong_script_pack" rel="noopener">크몽에서 보기 ↗</a>
+              <span class="cr-price">25,000원~ · 크몽</span>
+            </div>
+            <p class="cr-note">이 도구는 계속 무료입니다. 링크에 붙은 표시는 유입 경로만 알려 주며, 입력한 내용과는 무관합니다.</p>
+          </div>
+
+          <p class="tiny muted" id="status" role="status" aria-live="polite" style="margin:12px 0 0">입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="draft" aria-labelledby="draft-h" style="margin-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">쓴 대본 점검</p>
+        <h2 id="draft-h">글자수·예상 읽기 시간 재기</h2>
+        <p>쓴 대본을 붙여 넣으면 공백을 뺀 글자 수로 읽기 시간을 계산하고, 위에서 고른 영상 길이와 비교합니다. 말하기 속도와 길이를 바꾸면 결과도 바로 따라 바뀝니다.</p>
+      </div>
+      <div class="sp-draft">
+        <div class="sp-draft-grid">
+          <div class="field" style="margin-bottom:0">
+            <label for="draft-input">쓴 대본 붙여 넣기</label>
+            <textarea id="draft-input" class="sp-textarea sp-draft-textarea" spellcheck="false" placeholder="대본을 붙여 넣으면 여기에 글자 수와 예상 읽기 시간이 나옵니다."></textarea>
+            <div class="sp-example-row">
+              <span class="tiny muted">위에서 고른 영상 유형·길이·말하기 속도를 그대로 씁니다.</span>
+              <span>
+                <button class="btn sm ghost" type="button" id="draft-example">예시 대본</button>
+                <button class="btn sm ghost" type="button" id="draft-clear">지우기</button>
+              </span>
+            </div>
+          </div>
+          <div>
+            <div class="big">
+              <span class="lbl">예상 읽기 시간</span>
+              <span class="val" id="draft-time">—</span>
+            </div>
+            <p class="tiny muted" id="draft-time-sub" style="margin:4px 0 0">목표 —</p>
+            <div class="sp-draft-stats">
+              <div class="sp-draft-stat"><span class="lbl">공백 제외 글자 수</span><span class="val" id="draft-chars">0자</span></div>
+              <div class="sp-draft-stat"><span class="lbl">공백 포함 글자 수</span><span class="val" id="draft-chars-sp">0자</span></div>
+              <div class="sp-draft-stat"><span class="lbl">문장 수</span><span class="val" id="draft-sentences">0문장</span></div>
+              <div class="sp-draft-stat"><span class="lbl">목표 길이 대비</span><span class="val" id="draft-percent">—</span></div>
+            </div>
+            <p class="sp-verdict" id="draft-verdict">대본을 붙여 넣으면 글자 수와 예상 읽기 시간을 계산합니다.</p>
+            <p class="sp-advice" id="draft-advice"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">왜 여기서 쓰나</p>
+        <h2 id="why-h">대본을 올리지 않고 <span class="nowrap">브라우저 안에서만</span> 기획서로</h2>
+        <p>
+          대본 기획 도구는 대개 주제와 메모를 서버로 보내고, 일부는 가입을 요구합니다.
+          이 도구가 실제로 다른 점은 아래 네 가지뿐입니다. 그 이상은 주장하지 않습니다.
+        </p>
+      </div>
+      <div class="trust">
+        <div class="trust-head">
+          <h3>이 도구의 실제 동작</h3>
+          <span>2026.12.17 기준 · 화면과 소스에서 직접 확인할 수 있는 것</span>
+        </div>
+        <ul>
+          <li><b>입력한 내용이 서버로 가지 않음</b><span>주제·포인트·대본은 브라우저 메모리에서만 처리합니다. 업로드 요청·외부 분석·광고 스크립트가 하나도 없습니다.</span></li>
+          <li><b>회원가입·로그인 없음</b><span>이름·전화번호·이메일을 받지 않습니다. 주소만 열면 바로 기획서를 만들 수 있습니다.</span></li>
+          <li><b>계산 과정을 화면에 공개</b><span>목표 글자 수 = 초 × 초당 글자 수, 후크는 고정(쇼츠 3초·중간 6초·롱폼 15초), 나머지는 도입·문제·해결·요약 비중으로 나눕니다. 타임라인 표에 그대로 나옵니다.</span></li>
+          <li><b>기획서는 Markdown으로</b><span>결과를 복사하거나 .md 파일로 내려받아 메모·노션·문서 편집기에 붙여 쓰면 됩니다.</span></li>
+        </ul>
+        <p class="more">
+          함께 쓰는 무료 도구 — <a href="shorts-caption.html">쇼츠 자막 만들기</a> ·
+          <a href="image-resize.html">이미지 규격 변환기</a> ·
+          <a href="tax-check.html">연말정산 계산기</a> ·
+          <a href="resume-check.html">자소서 점검기</a> ·
+          <a href="trip-planner.html">여행 플래너</a> ·
+          <a href="invoice-maker.html">견적서</a> ·
+          <a href="payout-calc.html">정산 계산기</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">기획 규칙</p>
+        <h2>타임라인과 글자 수는 이렇게 정합니다</h2>
+        <p>아래 값은 이 도구가 쓰는 기본값입니다. 계산 과정을 숨기지 않고 그대로 적어 둡니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>유튜브 대본 기획 기본값 (2026-12-17)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">쇼츠·릴스</th><th scope="col">중간 영상</th><th scope="col">롱폼</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기본 길이</td><td>45초 (10~90초)</td><td>120초 (30~300초)</td><td>480초 (180~3600초)</td></tr>
+            <tr><td>후크 (고정)</td><td>3초</td><td>6초</td><td>15초</td></tr>
+            <tr><td>나머지 배분</td><td>도입 15 · 문제 25 · 해결 40 · 요약 20</td><td>도입 12 · 문제 22 · 해결 42 · 요약 24</td><td>도입 10 · 문제 20 · 해결 45 · 요약 25</td></tr>
+            <tr><td>말하기 속도</td><td colspan="3">기본 5자/초(분당 300자), 2~8자/초로 조절 — 공백을 뺀 글자 수 기준</td></tr>
+            <tr><td>목표 글자 수</td><td colspan="3">영상 길이(초) × 말하기 속도(자/초). 구간별 글자 수는 누적 시간으로 계산해 합이 전체와 같아집니다.</td></tr>
+            <tr><td>딱 맞음 판정</td><td colspan="3">예상 읽기 시간이 목표 길이의 ±10% 안이면 ‘딱 맞음’, 짧으면 ‘짧음’, 길면 ‘긺’</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:22px">
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">기획서 결과 예시 (Markdown)</h3>
+          <div class="sp-sample">## 타임라인
+
+| 순서 | 구간 | 시간 | 초 | 목표 글자 수 |
+|---|---|---|---|---|
+| 1 | 후크 | 0:00–0:03 | 3 | 15자 |
+| 2 | 도입 | 0:03–0:09 | 6 | 30자 |
+| 3 | 문제 | 0:09–0:20 | 11 | 55자 |
+| 4 | 해결 | 0:20–0:37 | 17 | 85자 |
+| 5 | 요약 | 0:37–0:45 | 8 | 40자 |</div>
+          <p class="tiny muted" style="margin:10px 0 0">쇼츠 45초 · 5자/초(목표 225자) 기준입니다. 결과에는 대본 템플릿과 점검 체크리스트도 들어 있습니다.</p>
+        </div>
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">알아 두면 좋은 것</h3>
+          <ul class="facts sp-facts">
+            <li><b>후크는 짧게</b> — 첫 2초 안에 시선을 붙잡는 한 문장과 핵심 숫자를 넣습니다.</li>
+            <li><b>번호·목록이 아니라 시간</b> — 구간마다 목표 글자 수가 있으니 쓰다가 넘치면 그 구간만 줄이면 됩니다.</li>
+            <li><b>대본 점검은 공백 제외</b> — 말할 때 실제로 소리 내는 글자 수로 읽기 시간을 계산합니다.</li>
+            <li><b>썸네일 문구까지</b> — 기획서에 썸네일 문구와 글자 수를 함께 적어 둡니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr">
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card-lite">
+          <h3 style="margin:0 0 8px">자주 묻는 것</h3>
+          <details>
+            <summary>말하기 속도는 얼마가 좋나요?</summary>
+            <div class="body">
+              <p>기본값은 5자/초(분당 300자, 공백 제외)입니다. 차분한 설명 영상은 4~5자/초, 빠른 쇼츠는 5~6자/초가 읽기 편합니다. 실제로 녹음해 보니 빠르거나 느리다면 슬라이더를 조절한 뒤 다시 계산해 보세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>기획서는 어디에 쓰나요?</summary>
+            <div class="body">
+              <p>결과를 복사하거나 .md 파일로 내려받아 노션·메모·문서 편집기에 붙여 넣으면 됩니다. 구간별 대본 템플릿의 빈칸을 채운 뒤 아래 ‘쓴 대본 점검’에 붙여 넣어 길이를 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>쇼츠를 60초보다 길게 하면 안 되나요?</summary>
+            <div class="body">
+              <p>이 도구는 쇼츠·릴스를 10~90초로 잡고 기본값을 45초로 두었습니다. 더 긴 영상이나 설명 영상을 기획하려면 영상 유형에서 ‘중간 영상’이나 ‘롱폼’을 고르세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 내용이 저장되나요?</summary>
+            <div class="body">
+              <p>아니요. 주제·대본·메모를 어디에도 보내거나 저장하지 않습니다. 브라우저 안에서만 계산하고, 페이지를 닫으면 끝납니다.</p>
+            </div>
+          </details>
+        </div>
+        <div class="card">
+          <span class="num">다음 단계</span>
+          <h3>기획서가 준비됐으면, 자막과 썸네일까지</h3>
+          <p>대본을 다 썼다면 쇼츠 자막(SRT·VTT)과 해시태그를 만들고, 썸네일 규격도 함께 맞춰 보세요.</p>
+          <div class="toolbar">
+            <a class="btn sm ghost" href="shorts-caption.html">쇼츠 자막 만들기</a>
+            <a class="btn sm ghost" href="image-resize.html">이미지 규격 변환기</a>
+            <a class="btn sm ghost" href="../index.html#tools">무료 도구 8종 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="col">
+      <strong>클매 스튜디오</strong>
+      <p style="margin:0">업무 자동화 · 홈페이지 제작 · AI 실전 콘텐츠 · 디지털 에셋.</p>
+      <nav aria-label="바닥 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="script-planner.html">대본 기획서</a>
+        <a href="shorts-caption.html">쇼츠 자막 만들기</a>
+        <a href="image-resize.html">이미지 규격 변환기</a>
+        <a href="payout-calc.html">정산 계산기</a>
+        <a href="tax-check.html">연말정산 계산기</a>
+        <a href="resume-check.html">자소서 점검기</a>
+        <a href="trip-planner.html">여행 플래너</a>
+        <a href="../agency.html">홈페이지 제작</a>
+      </nav>
+    </div>
+    <div class="col">
+      <strong>연결</strong>
+      <p style="margin:0"><a href="mailto:kk01091138354@gmail.com">kk01091138354@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer">
+      <p>© <span data-year>2026</span> 클매 스튜디오 · 대한민국 (개인 스튜디오)</p>
+      <p>읽기 시간은 말하기 속도와 글자 수로 계산한 참고값입니다. 입력한 내용은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/scriptplan.js"></script>
+<script src="../assets/scriptplan-ui.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
