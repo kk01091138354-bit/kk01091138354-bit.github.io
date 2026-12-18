@@ -18,8 +18,13 @@
 
 - [홈페이지 제작·운영 대행](https://kk01091138354-bit.github.io/agency.html): 소상공인·1인 사업자용 정적 홈페이지 제작. 원페이지 랜딩 390,000원, 다중 페이지 790,000원, 맞춤 제작+자동화 1,490,000원, 월 운영 대행 100,000원. 범위와 제외 항목, 5단계 절차, 환불 기준을 먼저 밝힙니다.
 
+## 책 (Books)
+
+- [The Silent Zone — A Korean Tech-Noir Thriller](https://kk01091138354-bit.github.io/books/silent-zone.html): 한국어 장편 『무음 구간』의 영문판. 필명 Yeo-ul Han이 쓴 25,404단어 노벨라로 Ha-ram Seo 시리즈 1권이며, Amazon Kindle Store(ASIN B0HTKD4CJX, US$2.99)와 itch.io·Ko-fi(DRM-free EPUB, US$3.99)에서 판매합니다. 영문 소개 페이지에 줄거리·분량·번역과 AI 활용 고지가 있습니다.
+
 ## 판매 채널
 
+- Amazon Kindle — https://www.amazon.com/dp/B0HTKD4CJX : The Silent Zone 영문판 (Yeo-ul Han)
 - itch.io — https://keulmaestudio.itch.io/ : 디지털 도구·에셋·번들
 - Ko-fi — https://ko-fi.com/keulmaestudio : 디지털 상품·후원
 - BOOTH — https://keulmae-studio.booth.pm/ : 일본어 디지털 상품
